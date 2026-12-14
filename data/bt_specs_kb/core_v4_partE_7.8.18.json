@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v4_partE_7.8.18",
+ "keywords": "connection update supervision timeout parameters reject unacceptable connection parameters",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 4, Part E, 7.8.18",
+ "spec": "Bluetooth Core Specification",
+ "text": "LE Connection Update command. The Supervision_Timeout and connection interval limits follow the same ranges as LE Create Connection. The Controller shall reject parameters where the supervision timeout is not larger than (1 + Max_Latency) * Connection_Interval_Max * 2. A status of 0x3B Unacceptable Connection Parameters may be returned.",
+ "title": "LE Connection Update command parameters",
+ "verified": false
+}

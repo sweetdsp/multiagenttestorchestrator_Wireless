@@ -1,0 +1,20 @@
+{
+ "author_notes": "Synthetic change to smp_pairing_confirm.",
+ "diff_file": "change.diff",
+ "expected": {},
+ "fault": {
+  "interval_units": 24,
+  "kind": "smp_mic",
+  "latency": 0,
+  "lsto_units": 200,
+  "pta_denials": 0,
+  "rssi": -64,
+  "status": "0x3D",
+  "test_id": "TC_BLE_SMP_1079"
+ },
+ "file": "ble_smp.c",
+ "function": "smp_pairing_confirm",
+ "pr_id": "PR-E07",
+ "subsystem": "BLE_SMP",
+ "title": "smp_pairing_confirm change in ble_smp.c"
+}

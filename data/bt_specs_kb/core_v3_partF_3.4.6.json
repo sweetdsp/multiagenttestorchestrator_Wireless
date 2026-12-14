@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v3_partF_3.4.6",
+ "keywords": "prepare write execute write queue full offset ATT long write",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 3, Part F, 3.4.6",
+ "spec": "Bluetooth Core Specification",
+ "text": "Prepare Write requests queue partial attribute values on the server until an Execute Write request arrives. The server shall be able to queue the offsets and values it accepts, or respond with a Prepare Queue Full error.",
+ "title": "Prepare Write and Execute Write",
+ "verified": false
+}

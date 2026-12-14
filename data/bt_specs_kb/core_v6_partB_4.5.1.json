@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v6_partB_4.5.1",
+ "keywords": "connection event peripheral latency skip central transmit anchor point",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 6, Part B, 4.5.1",
+ "spec": "Bluetooth Core Specification",
+ "text": "Connection events: the central transmits at the start of each connection event. Peripheral latency allows the peripheral to skip up to connPeripheralLatency consecutive connection events without listening, which lengthens the effective time between packets the supervision timer sees.",
+ "title": "Connection events and peripheral latency",
+ "verified": false
+}

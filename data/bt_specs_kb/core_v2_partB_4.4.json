@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v2_partB_4.4",
+ "keywords": "SCO eSCO retransmission window interference throughput retransmission spike",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 2, Part B, 4.4",
+ "spec": "Bluetooth Core Specification",
+ "text": "eSCO links use a retransmission window to recover lost packets; SCO links have no retransmission. A rise in retransmissions indicates interference or arbitration denials, and reduces effective throughput.",
+ "title": "SCO and eSCO retransmission",
+ "verified": false
+}

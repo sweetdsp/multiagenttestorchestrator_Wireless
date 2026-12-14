@@ -1,0 +1,24 @@
+{
+ "author_notes": "Tighten link-loss detection: default supervision timeout 2000 ms -> 100 ms.",
+ "diff_file": "change.diff",
+ "expected": {
+  "classification": "NEW_DEFECT",
+  "gate": "READY_FOR_FILING",
+  "selected_count": 168
+ },
+ "fault": {
+  "interval_units": 6,
+  "kind": "hci_timeout",
+  "latency": 0,
+  "lsto_units": 10,
+  "pta_denials": 19,
+  "rssi": -84,
+  "status": "0x08",
+  "test_id": "TC_BLE_CONN_0412"
+ },
+ "file": "hci_acl.c",
+ "function": "hci_acl_default_conn_params",
+ "pr_id": "PR-101",
+ "subsystem": "BLE_ACL_LINK",
+ "title": "BLE supervision timeout tweak"
+}

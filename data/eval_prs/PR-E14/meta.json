@@ -1,0 +1,23 @@
+{
+ "author_notes": "Synthetic change to gatt_notify_enqueue.",
+ "diff_file": "change.diff",
+ "expected": {},
+ "fault": {
+  "assert_location": "ble_att.c:174",
+  "heap_watermark": 1024,
+  "kind": "gatt_assert",
+  "pc": "0x08055EDD",
+  "symptoms": [
+   "crash",
+   "null_deref"
+  ],
+  "task": "BLE_GATT_SRV",
+  "test_id": "TC_BLE_GATT_1163",
+  "write_len": 512
+ },
+ "file": "ble_gatt_server.c",
+ "function": "gatt_notify_enqueue",
+ "pr_id": "PR-E14",
+ "subsystem": "BLE_GATT",
+ "title": "gatt_notify_enqueue change in ble_gatt_server.c"
+}

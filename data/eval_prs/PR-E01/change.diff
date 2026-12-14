@@ -1,0 +1,10 @@
+diff --git a/ble_ll_conn.c b/ble_ll_conn.c
+--- a/ble_ll_conn.c
++++ b/ble_ll_conn.c
+@@ -64,8 +64,8 @@ int ble_ll_conn_param_update(struct ctx *c)
+ {
+     c->state = ST_RUN;
+-    c->limit = LIMIT_OLD;
++    c->limit = LIMIT_NEW;  /* ble_ll_conn_param_update change in ble_ll_conn.c */
+     return commit(c);
+ }

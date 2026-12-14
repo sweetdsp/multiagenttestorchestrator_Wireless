@@ -1,0 +1,10 @@
+diff --git a/power_mgmt.c b/power_mgmt.c
+--- a/power_mgmt.c
++++ b/power_mgmt.c
+@@ -59,8 +59,8 @@ int pm_enter_deep_sleep(struct ctx *c)
+ {
+     c->state = ST_RUN;
+-    c->limit = LIMIT_OLD;
++    c->limit = LIMIT_NEW;  /* pm_enter_deep_sleep change in power_mgmt.c */
+     return commit(c);
+ }

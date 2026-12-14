@@ -1,0 +1,23 @@
+{
+ "author_notes": "Synthetic change to gatt_handle_write_req.",
+ "diff_file": "change.diff",
+ "expected": {},
+ "fault": {
+  "assert_location": "ble_att.c:668",
+  "heap_watermark": 1024,
+  "kind": "gatt_assert",
+  "pc": "0x08049EF0",
+  "symptoms": [
+   "crash",
+   "null_deref"
+  ],
+  "task": "ATT_RX",
+  "test_id": "TC_BLE_GATT_0180",
+  "write_len": 244
+ },
+ "file": "ble_gatt_server.c",
+ "function": "gatt_handle_write_req",
+ "pr_id": "PR-E05",
+ "subsystem": "BLE_GATT",
+ "title": "gatt_handle_write_req change in ble_gatt_server.c"
+}

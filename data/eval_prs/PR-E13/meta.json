@@ -1,0 +1,20 @@
+{
+ "author_notes": "Synthetic change to pta_arbitrate_request.",
+ "diff_file": "change.diff",
+ "expected": {},
+ "fault": {
+  "interval_units": 40,
+  "kind": "hci_timeout",
+  "latency": 2,
+  "lsto_units": 10,
+  "pta_denials": 15,
+  "rssi": -87,
+  "status": "0x08",
+  "test_id": "TC_COEX_PTA_0810"
+ },
+ "file": "pta_arbiter.c",
+ "function": "pta_arbitrate_request",
+ "pr_id": "PR-E13",
+ "subsystem": "COEX_PTA",
+ "title": "pta_arbitrate_request change in pta_arbiter.c"
+}

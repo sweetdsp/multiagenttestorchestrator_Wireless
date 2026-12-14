@@ -1,0 +1,10 @@
+diff --git a/rf_phy.c b/rf_phy.c
+--- a/rf_phy.c
++++ b/rf_phy.c
+@@ -65,8 +65,8 @@ int phy_calibrate_temperature(struct ctx *c)
+ {
+     c->state = ST_RUN;
+-    c->limit = LIMIT_OLD;
++    c->limit = LIMIT_NEW;  /* phy_calibrate_temperature change in rf_phy.c */
+     return commit(c);
+ }

@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v3_partF_3.2.9",
+ "keywords": "ATT attribute value maximum length 512 octets write request buffer allocation",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 3, Part F, 3.2.9",
+ "spec": "Bluetooth Core Specification",
+ "text": "The maximum length of an attribute value shall be 512 octets. A write request carrying a 512-octet value needs a buffer of at least that size, plus the ATT header, on the server.",
+ "title": "Maximum attribute value length",
+ "verified": false
+}

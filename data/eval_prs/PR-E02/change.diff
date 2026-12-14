@@ -1,0 +1,10 @@
+diff --git a/ble_ll_sched.c b/ble_ll_sched.c
+--- a/ble_ll_sched.c
++++ b/ble_ll_sched.c
+@@ -59,8 +59,8 @@ int ll_sched_next_event(struct ctx *c)
+ {
+     c->state = ST_RUN;
+-    c->limit = LIMIT_OLD;
++    c->limit = LIMIT_NEW;  /* ll_sched_next_event change in ble_ll_sched.c */
+     return commit(c);
+ }

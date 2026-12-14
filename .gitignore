@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project
+runs/
+.env
+!.env.example
+.coverage
+!data/golden_logs/
+!data/golden_logs/*.log

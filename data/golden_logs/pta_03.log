@@ -1,0 +1,75 @@
+# format: coex-pta/1
+# test: TC_GOLD_PTA_03
+# subsystem: COEX_PTA
+t=12.200 PTA_REQ src=BT prio=HIGH
+t=12.200 PTA_DENY src=BT reason=WIFI_TX
+t=12.400 PTA_REQ src=BT prio=HIGH
+t=12.401 PTA_DENY src=BT reason=WIFI_TX
+t=12.600 PTA_REQ src=BT prio=HIGH
+t=12.601 PTA_DENY src=BT reason=WIFI_TX
+t=12.990 PTA_GRANT src=BT
+t=12.995 STAT window_s=1 bt_duty_pct=18 wifi_duty_pct=22 sco_retx=1 acl_retx=2 throughput_kbps=1680
+t=13.037 PTA_REQ src=BT prio=HIGH
+t=13.038 PTA_DENY src=BT reason=WIFI_TX
+t=13.074 PTA_REQ src=BT prio=HIGH
+t=13.075 PTA_DENY src=BT reason=WIFI_TX
+t=13.111 PTA_REQ src=BT prio=HIGH
+t=13.112 PTA_DENY src=BT reason=WIFI_TX
+t=13.148 PTA_REQ src=BT prio=HIGH
+t=13.149 PTA_DENY src=BT reason=WIFI_TX
+t=13.185 PTA_REQ src=BT prio=HIGH
+t=13.186 PTA_DENY src=BT reason=WIFI_TX
+t=13.222 PTA_REQ src=BT prio=HIGH
+t=13.223 PTA_DENY src=BT reason=WIFI_TX
+t=13.259 PTA_REQ src=BT prio=HIGH
+t=13.260 PTA_DENY src=BT reason=WIFI_TX
+t=13.296 PTA_REQ src=BT prio=HIGH
+t=13.297 PTA_DENY src=BT reason=WIFI_TX
+t=13.333 PTA_REQ src=BT prio=HIGH
+t=13.334 PTA_DENY src=BT reason=WIFI_TX
+t=13.370 PTA_REQ src=BT prio=HIGH
+t=13.371 PTA_DENY src=BT reason=WIFI_TX
+t=13.407 PTA_REQ src=BT prio=HIGH
+t=13.408 PTA_DENY src=BT reason=WIFI_TX
+t=13.444 PTA_REQ src=BT prio=HIGH
+t=13.445 PTA_DENY src=BT reason=WIFI_TX
+t=13.481 PTA_REQ src=BT prio=HIGH
+t=13.482 PTA_DENY src=BT reason=WIFI_TX
+t=13.519 PTA_REQ src=BT prio=HIGH
+t=13.519 PTA_DENY src=BT reason=WIFI_TX
+t=13.556 PTA_REQ src=BT prio=HIGH
+t=13.556 PTA_DENY src=BT reason=WIFI_TX
+t=13.593 PTA_REQ src=BT prio=HIGH
+t=13.593 PTA_DENY src=BT reason=WIFI_TX
+t=13.630 PTA_REQ src=BT prio=HIGH
+t=13.630 PTA_DENY src=BT reason=WIFI_TX
+t=13.667 PTA_REQ src=BT prio=HIGH
+t=13.667 PTA_DENY src=BT reason=WIFI_TX
+t=13.704 PTA_REQ src=BT prio=HIGH
+t=13.704 PTA_DENY src=BT reason=WIFI_TX
+t=13.741 PTA_REQ src=BT prio=HIGH
+t=13.741 PTA_DENY src=BT reason=WIFI_TX
+t=13.778 PTA_REQ src=BT prio=HIGH
+t=13.778 PTA_DENY src=BT reason=WIFI_TX
+t=13.815 PTA_REQ src=BT prio=HIGH
+t=13.815 PTA_DENY src=BT reason=WIFI_TX
+t=13.852 PTA_REQ src=BT prio=HIGH
+t=13.852 PTA_DENY src=BT reason=WIFI_TX
+t=13.889 PTA_REQ src=BT prio=HIGH
+t=13.889 PTA_DENY src=BT reason=WIFI_TX
+t=13.926 PTA_REQ src=BT prio=HIGH
+t=13.926 PTA_DENY src=BT reason=WIFI_TX
+t=13.990 PTA_GRANT src=BT
+t=13.995 STAT window_s=1 bt_duty_pct=42 wifi_duty_pct=71 sco_retx=42 acl_retx=98 throughput_kbps=180
+t=14.250 PTA_REQ src=BT prio=HIGH
+t=14.251 PTA_DENY src=BT reason=WIFI_TX
+t=14.500 PTA_REQ src=BT prio=HIGH
+t=14.501 PTA_DENY src=BT reason=WIFI_TX
+t=14.990 PTA_GRANT src=BT
+t=14.995 STAT window_s=1 bt_duty_pct=18 wifi_duty_pct=22 sco_retx=1 acl_retx=2 throughput_kbps=1680
+t=15.250 PTA_REQ src=BT prio=HIGH
+t=15.251 PTA_DENY src=BT reason=WIFI_TX
+t=15.500 PTA_REQ src=BT prio=HIGH
+t=15.501 PTA_DENY src=BT reason=WIFI_TX
+t=15.990 PTA_GRANT src=BT
+t=15.995 STAT window_s=1 bt_duty_pct=18 wifi_duty_pct=22 sco_retx=1 acl_retx=2 throughput_kbps=1680

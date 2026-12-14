@@ -1,0 +1,22 @@
+{
+ "author_notes": "Synthetic change to pta_priority_table_load.",
+ "diff_file": "change.diff",
+ "expected": {},
+ "fault": {
+  "kind": "pta_glitch",
+  "pta_denials": 12,
+  "retx": 51,
+  "symptoms": [
+   "a2dp_glitch",
+   "high_retx",
+   "throughput_drop"
+  ],
+  "test_id": "TC_COEX_PTA_1184",
+  "throughput_kbps": 335
+ },
+ "file": "pta_arbiter.c",
+ "function": "pta_priority_table_load",
+ "pr_id": "PR-E03",
+ "subsystem": "COEX_PTA",
+ "title": "pta_priority_table_load change in pta_arbiter.c"
+}

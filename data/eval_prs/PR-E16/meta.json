@@ -1,0 +1,22 @@
+{
+ "author_notes": "Synthetic change to coex_scan_window_adjust.",
+ "diff_file": "change.diff",
+ "expected": {},
+ "fault": {
+  "kind": "pta_glitch",
+  "pta_denials": 18,
+  "retx": 114,
+  "symptoms": [
+   "a2dp_glitch",
+   "high_retx",
+   "throughput_drop"
+  ],
+  "test_id": "TC_COEX_PTA_0976",
+  "throughput_kbps": 405
+ },
+ "file": "coex_policy.c",
+ "function": "coex_scan_window_adjust",
+ "pr_id": "PR-E16",
+ "subsystem": "COEX_PTA",
+ "title": "coex_scan_window_adjust change in coex_policy.c"
+}

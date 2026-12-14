@@ -1,0 +1,20 @@
+{
+ "author_notes": "Synthetic change to ll_sched_next_event.",
+ "diff_file": "change.diff",
+ "expected": {},
+ "fault": {
+  "interval_units": 40,
+  "kind": "hci_timeout",
+  "latency": 0,
+  "lsto_units": 10,
+  "pta_denials": 22,
+  "rssi": -81,
+  "status": "0x08",
+  "test_id": "TC_BLE_CONN_0665"
+ },
+ "file": "ble_ll_sched.c",
+ "function": "ll_sched_next_event",
+ "pr_id": "PR-E02",
+ "subsystem": "BLE_ACL_LINK",
+ "title": "ll_sched_next_event change in ble_ll_sched.c"
+}

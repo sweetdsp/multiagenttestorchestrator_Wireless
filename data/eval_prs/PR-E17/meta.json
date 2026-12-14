@@ -1,0 +1,22 @@
+{
+ "author_notes": "Synthetic change to phy_calibrate_temperature.",
+ "diff_file": "change.diff",
+ "expected": {
+  "designed_miss": "dependency map has no entry for this function (stale map); fault test only reachable at file level"
+ },
+ "fault": {
+  "interval_units": 40,
+  "kind": "hci_timeout",
+  "latency": 1,
+  "lsto_units": 30,
+  "pta_denials": 9,
+  "rssi": -78,
+  "status": "0x08",
+  "test_id": "TC_RF_PHY_0002"
+ },
+ "file": "rf_phy.c",
+ "function": "phy_calibrate_temperature",
+ "pr_id": "PR-E17",
+ "subsystem": "RF_PHY",
+ "title": "phy_calibrate_temperature change in rf_phy.c"
+}

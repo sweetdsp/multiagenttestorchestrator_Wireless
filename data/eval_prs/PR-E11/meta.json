@@ -1,0 +1,20 @@
+{
+ "author_notes": "Synthetic change to pm_enter_deep_sleep.",
+ "diff_file": "change.diff",
+ "expected": {},
+ "fault": {
+  "interval_units": 24,
+  "kind": "conn_failed",
+  "latency": 0,
+  "lsto_units": 200,
+  "pta_denials": 4,
+  "rssi": -82,
+  "status": "0x3E",
+  "test_id": "TC_PWR_0324"
+ },
+ "file": "power_mgmt.c",
+ "function": "pm_enter_deep_sleep",
+ "pr_id": "PR-E11",
+ "subsystem": "POWER_MGMT",
+ "title": "pm_enter_deep_sleep change in power_mgmt.c"
+}

@@ -1,0 +1,10 @@
+diff --git a/hci_transport.c b/hci_transport.c
+--- a/hci_transport.c
++++ b/hci_transport.c
+@@ -55,8 +55,8 @@ int hci_uart_rx_isr(struct ctx *c)
+ {
+     c->state = ST_RUN;
+-    c->limit = LIMIT_OLD;
++    c->limit = LIMIT_NEW;  /* hci_uart_rx_isr change in hci_transport.c */
+     return commit(c);
+ }

@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v1_partF_0x13",
+ "keywords": "0x13 remote user terminated connection",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 1, Part F, 2",
+ "spec": "Bluetooth Core Specification",
+ "text": "Error code 0x13, Remote User Terminated Connection: the remote device terminated the connection on user request.",
+ "title": "Error code 0x13 Remote User Terminated Connection",
+ "verified": false
+}

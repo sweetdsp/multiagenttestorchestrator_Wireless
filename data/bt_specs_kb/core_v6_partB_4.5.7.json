@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v6_partB_4.5.7",
+ "keywords": "connection update instant LL_CONNECTION_UPDATE_IND event counter wrap",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 6, Part B, 4.5.7",
+ "spec": "Bluetooth Core Specification",
+ "text": "Connection Update procedure: the central sends LL_CONNECTION_UPDATE_IND containing an Instant. The new parameters apply at the connection event whose counter equals the Instant; an instant that is already in the past is an error.",
+ "title": "Connection update and instant",
+ "verified": false
+}

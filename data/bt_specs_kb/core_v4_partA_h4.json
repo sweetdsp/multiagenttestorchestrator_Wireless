@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v4_partA_h4",
+ "keywords": "HCI UART transport H4 flow control RTS CTS overrun packet indicator",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 4, Part A, 2",
+ "spec": "Bluetooth Core Specification",
+ "text": "The UART transport carries HCI packets with a one-octet packet indicator. Flow control with RTS/CTS prevents the receiver from being overrun; a receiver that cannot keep up will lose octets and desynchronise the stream.",
+ "title": "HCI UART transport layer",
+ "verified": false
+}

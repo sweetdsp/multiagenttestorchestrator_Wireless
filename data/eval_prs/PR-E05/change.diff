@@ -1,0 +1,10 @@
+diff --git a/ble_gatt_server.c b/ble_gatt_server.c
+--- a/ble_gatt_server.c
++++ b/ble_gatt_server.c
+@@ -61,8 +61,8 @@ int gatt_handle_write_req(struct ctx *c)
+ {
+     c->state = ST_RUN;
+-    c->limit = LIMIT_OLD;
++    c->limit = LIMIT_NEW;  /* gatt_handle_write_req change in ble_gatt_server.c */
+     return commit(c);
+ }

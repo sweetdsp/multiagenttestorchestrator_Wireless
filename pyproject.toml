@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wireless-qa-platform"
+version = "0.1.0"
+description = "Wireless QA Intelligence Platform: orchestrated multi-agent test selection, simulated execution, RAG RCA and gated Jira triage (synthetic data only)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.5",
+    "rank_bm25>=0.2.2",
+    "requests>=2.31",
+    "streamlit>=1.35",
+    "plotly>=5.20",
+    "pandas>=2.0",
+    "openai>=1.40",
+    "google-genai>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["runs", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]

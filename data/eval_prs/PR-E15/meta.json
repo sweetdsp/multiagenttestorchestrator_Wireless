@@ -1,0 +1,20 @@
+{
+ "author_notes": "Synthetic change to hci_acl_tx_credit_return.",
+ "diff_file": "change.diff",
+ "expected": {},
+ "fault": {
+  "interval_units": 40,
+  "kind": "hci_timeout",
+  "latency": 0,
+  "lsto_units": 10,
+  "pta_denials": 5,
+  "rssi": -82,
+  "status": "0x08",
+  "test_id": "TC_BLE_CONN_0084"
+ },
+ "file": "hci_acl.c",
+ "function": "hci_acl_tx_credit_return",
+ "pr_id": "PR-E15",
+ "subsystem": "BLE_ACL_LINK",
+ "title": "hci_acl_tx_credit_return change in hci_acl.c"
+}

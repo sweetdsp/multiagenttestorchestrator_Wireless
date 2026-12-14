@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v6_partB_4.5.2",
+ "keywords": "supervision timer connSupervisionTimeout missed connection events interval budget link loss",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 6, Part B, 4.5.2",
+ "spec": "Bluetooth Core Specification",
+ "text": "Supervision timer: the Link Layer starts the supervision timer at connection and restarts it on every valid packet received. If the timer reaches connSupervisionTimeout the connection is considered lost and the Link Layer exits the Connection State. Each missed connection event consumes one connection interval of the budget, so a timeout of T ms at interval I ms tolerates about T / I consecutive missed events.",
+ "title": "Supervision timer and connection events",
+ "verified": false
+}

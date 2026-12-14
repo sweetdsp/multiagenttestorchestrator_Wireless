@@ -1,0 +1,22 @@
+{
+ "author_notes": "Synthetic change to coex_apply_duty_cycle.",
+ "diff_file": "change.diff",
+ "expected": {},
+ "fault": {
+  "kind": "pta_glitch",
+  "pta_denials": 24,
+  "retx": 106,
+  "symptoms": [
+   "a2dp_glitch",
+   "high_retx",
+   "throughput_drop"
+  ],
+  "test_id": "TC_COEX_PTA_0643",
+  "throughput_kbps": 327
+ },
+ "file": "coex_policy.c",
+ "function": "coex_apply_duty_cycle",
+ "pr_id": "PR-E04",
+ "subsystem": "COEX_PTA",
+ "title": "coex_apply_duty_cycle change in coex_policy.c"
+}

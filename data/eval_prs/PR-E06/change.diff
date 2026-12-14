@@ -1,0 +1,10 @@
+diff --git a/ble_att.c b/ble_att.c
+--- a/ble_att.c
++++ b/ble_att.c
+@@ -63,8 +63,8 @@ int att_queue_prepare_write(struct ctx *c)
+ {
+     c->state = ST_RUN;
+-    c->limit = LIMIT_OLD;
++    c->limit = LIMIT_NEW;  /* att_queue_prepare_write change in ble_att.c */
+     return commit(c);
+ }

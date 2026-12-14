@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v1_partF_0x28",
+ "keywords": "0x28 instant passed connection update event counter",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 1, Part F, 2",
+ "spec": "Bluetooth Core Specification",
+ "text": "Error code 0x28, Instant Passed: an LMP PDU or LL control PDU with an instant was received after that instant had already passed, for example during a connection update.",
+ "title": "Error code 0x28 Instant Passed",
+ "verified": false
+}
