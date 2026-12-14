@@ -1,0 +1,11 @@
+# format: fw-crash/1
+# test: TC_GOLD_CRASH_04
+# subsystem: BLE_GATT
+=== FIRMWARE CRASH DUMP ===
+reason: ASSERT
+task: PM_TASK
+pc: 0x0802C010
+assert: power_mgmt.c:88 (state != SLEEP)
+last_att_op: WRITE_REQ len=0
+heap_watermark_bytes: 256
+=== END ===

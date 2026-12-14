@@ -1,0 +1,11 @@
+# format: fw-crash/1
+# test: TC_GOLD_CRASH_02
+# subsystem: BLE_GATT
+=== FIRMWARE CRASH DUMP ===
+reason: ASSERT
+task: HCI_RX
+pc: 0x08031F00
+assert: hci_transport.c:142 (rx_len <= RX_MAX)
+last_att_op: WRITE_REQ len=0
+heap_watermark_bytes: 2048
+=== END ===

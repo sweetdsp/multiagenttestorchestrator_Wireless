@@ -227,3 +227,5 @@ runs/
 .env
 !.env.example
 .coverage
+!data/golden_logs/
+!data/golden_logs/*.log

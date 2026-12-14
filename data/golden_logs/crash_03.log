@@ -1,0 +1,11 @@
+# format: fw-crash/1
+# test: TC_GOLD_CRASH_03
+# subsystem: BLE_GATT
+=== FIRMWARE CRASH DUMP ===
+reason: ASSERT
+task: ATT_RX
+pc: 0x0805B8A4
+assert: ble_att.c:512 (queue_free > 0)
+last_att_op: WRITE_REQ len=244
+heap_watermark_bytes: 512
+=== END ===
