@@ -43,6 +43,9 @@ LLM_MODE=live make demo                # make eval-live prints the tier used per
 3. `export JIRA_BASE_URL=https://<site>.atlassian.net JIRA_EMAIL=<you> JIRA_API_TOKEN=<token> JIRA_PROJECT_KEY=WCONN`
 4. In *Jira Review* choose "Jira Cloud demo site" and click **File to Jira**. Duplicates are linked with the `Duplicate` link type.
 
+## Deploy the interactive app (Streamlit Community Cloud)
+Repository `sweetdsp/multiagenttestorchestrator_Wireless`, branch `main`, main file `app/Home.py`, Secrets `LLM_MODE = "offline"`. Keep public apps Offline (no API keys). Steps in [docs/USER_GUIDE.md](docs/USER_GUIDE.md) section 13.
+
 ## Deploy to Vercel (static dashboard)
 `web/` is a static copy of the dashboard (Streamlit cannot run on Vercel). Import the repo in Vercel and set **Root Directory** to `web`. Details in [docs/USER_GUIDE.md](docs/USER_GUIDE.md) section 12.
 

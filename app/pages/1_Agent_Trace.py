@@ -15,7 +15,7 @@ run = sidebar_picker()
 st.subheader("Stages (typed contract at every handoff)")
 st.dataframe(pd.DataFrame([{"stage": s.name, "contract": s.contract, "status": s.status, "ms": round(s.ms, 1), "router tier": s.tier,
                             "tokens in": s.tokens_in, "tokens out": s.tokens_out, "detail": s.detail} for s in run.stages]),
-             hide_index=True, use_container_width=True)
+             hide_index=True, width="stretch")
 
 t = run.totals or {}
 c1, c2, c3, c4 = st.columns(4)
@@ -26,7 +26,7 @@ c4.metric("Stage time", f"{t.get('stage_ms', 0):.0f} ms")
 
 st.subheader("Router calls")
 if run.router_trace:
-    st.dataframe(pd.DataFrame(run.router_trace), hide_index=True, use_container_width=True)
+    st.dataframe(pd.DataFrame(run.router_trace), hide_index=True, width="stretch")
 else:
     st.info("No LLM router calls: Offline mode runs the deterministic rule templates and BM25 only (LLM_MODE=offline, the default).")
 

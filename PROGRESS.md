@@ -26,4 +26,4 @@ All phases of design Section 8.3 are implemented. `make ci` (lint, unit tests, d
 - User guide: `docs/USER_GUIDE.md` (install, commands, dashboard, own PRs, live LLM and Jira).
 
 ## Open questions
-See Section 12 of docs/DESIGN.md: O-1 (KB spec text: 23 of 26 chunks verified, 3 left unverified; see design Section 11 "KB verification"), O-2 live model names / expired OpenAI key, O-3 first real Jira filing, O-4 review Live-mode prompts with working keys, O-5 optional hosting.
+See Section 12 of docs/DESIGN.md: O-1 (KB spec text: 23 of 26 chunks verified, 3 left unverified; see design Section 11 "KB verification"), O-2 live model names / expired OpenAI key, O-3 first real Jira filing, O-4 review Live-mode prompts with working keys, O-5 optional hosting (repo ready; owner deploys on Streamlit Community Cloud, USER_GUIDE section 13).

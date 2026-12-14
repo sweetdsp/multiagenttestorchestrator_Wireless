@@ -27,12 +27,12 @@ for col, (name, n, _metric, target, value, ok, _f, _x) in zip(cols, gates, stric
     col.metric(name + (" (median)" if "median" in value else ""), short)
     col.markdown(f"**{'✅ PASS' if ok else '❌ FAIL'}**  \n{n} cases · gate: {target}")
 st.dataframe(pd.DataFrame([{"Dimension": g[0], "Cases": g[1], "Metric": g[2], "Target gate": g[3], "Result": g[4], "Status": "PASS" if g[5] else "FAIL"} for g in gates]),
-             hide_index=True, use_container_width=True)
+             hide_index=True, width="stretch")
 
 sel = next(g for g in gates if g[0] == "Cycle-time savings")[7]["per_pr"]
 df = pd.DataFrame([{"PR": k, "saved %": v["saved"] * 100, "selected tests": v["selected"], "fault caught": v["caught"]} for k, v in sel.items()])
 st.plotly_chart(px.bar(df, x="PR", y="saved %", color="fault caught", title="Box time saved per PR (the red bar is the designed selection miss)",
-                       color_discrete_map={True: "#1e8449", False: "#c0392b"}), use_container_width=True)
+                       color_discrete_map={True: "#1e8449", False: "#c0392b"}), width="stretch")
 misses = [f for g in gates for f in g[6]]
 if misses:
     st.markdown("**Cases that missed (kept on purpose; each fails safe):**")

@@ -166,4 +166,20 @@ make web        # rewrites web/data.json
 make web-check  # fails if the committed snapshot is stale (part of make ci)
 ```
 
-For the full interactive app (live LLM, real Jira), host Streamlit on Streamlit Community Cloud, Render or Fly instead.
+For the full interactive app (live LLM, real Jira), host Streamlit instead; see section 13.
+
+## 13. Host the interactive app on Streamlit Community Cloud
+
+The repo is ready for it: `requirements.txt` lists the runtime dependencies, `.streamlit/config.toml` sets headless mode, and the entrypoint is `app/Home.py`. A clean virtual environment built only from `requirements.txt` ran the app with no errors. The deploy itself needs your Streamlit account, so these steps are yours:
+
+1. Sign in at https://share.streamlit.io with your GitHub account and allow access to `sweetdsp/multiagenttestorchestrator_Wireless` (it can be a private repo).
+2. Click **Create app**, choose **Deploy a public app from GitHub**, then set:
+   - Repository: `sweetdsp/multiagenttestorchestrator_Wireless`
+   - Branch: `main`
+   - Main file path: `app/Home.py`
+3. Open **Advanced settings**, choose Python 3.11 or newer, and in **Secrets** paste `LLM_MODE = "offline"` (see `.streamlit/secrets.toml.example`). Deploy.
+4. Optionally set a custom app URL, then open it and run PR-102 as in section 4.
+
+Keep a public app Offline. Do not add `OPENAI_API_KEY`, `GEMINI_API_KEY` or Jira credentials to a public app's secrets, because anyone with the URL could spend the keys or click **File to Jira**. For live tiers or real filing, run it locally or make the app private (App settings, Sharing) and add the secrets there. Secrets are never committed (`.streamlit/secrets.toml` is git-ignored).
+
+Community Cloud puts apps to sleep after inactivity and wakes them on the next visit; the first load takes a short while. The app writes run logs to a temporary folder, which resets on restart.

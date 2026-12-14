@@ -1,0 +1,10 @@
+# Runtime dependencies for Streamlit Community Cloud (it installs from this file).
+# Keep in step with [project].dependencies in pyproject.toml (tests/unit/test_deploy_files.py checks this).
+pydantic>=2.5
+rank_bm25>=0.2.2
+requests>=2.31
+streamlit>=1.68
+plotly>=5.20
+pandas>=2.0
+openai>=1.40
+google-genai>=1.0

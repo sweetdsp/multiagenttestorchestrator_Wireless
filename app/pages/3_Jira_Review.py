@@ -31,7 +31,7 @@ for i, o in enumerate(run.outcomes):
         for r in v.violation_reasons:
             st.warning(r)
     st.markdown("**Audit trail**")
-    st.dataframe(pd.DataFrame([{"check": a.check, "passed": a.passed, "detail": a.detail} for a in v.audit_trail]), hide_index=True, use_container_width=True)
+    st.dataframe(pd.DataFrame([{"check": a.check, "passed": a.passed, "detail": a.detail} for a in v.audit_trail]), hide_index=True, width="stretch")
 
     d = v.approved_ticket or v.draft
     st.markdown(f"**{'Approved ticket' if v.approved_ticket else 'Blocked draft (not fileable)'}**")
@@ -41,7 +41,7 @@ for i, o in enumerate(run.outcomes):
     st.markdown("Repro steps: " + "  \n".join(f"{n}. {s}" for n, s in enumerate(d.repro_steps, 1)))
     ungrounded = set(v.ungrounded_claims)
     st.dataframe(pd.DataFrame([{"kind": c.kind, "value": c.value[:80], "traced": (c.text or f"{c.kind}={c.value}") not in ungrounded} for c in d.claims]),
-                 hide_index=True, use_container_width=True)
+                 hide_index=True, width="stretch")
 
     ready = v.approved_ticket is not None
     target = st.radio("File to", ["Mock outbox (default)", "Jira Cloud demo site"], key=f"t{i}", horizontal=True)
