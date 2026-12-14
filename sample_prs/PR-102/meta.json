@@ -1,0 +1,27 @@
+{
+ "author_notes": "Give Wi-Fi TX a longer grant window and stop BT pre-empting it, to fix Wi-Fi throughput.",
+ "diff_file": "change.diff",
+ "expected": {
+  "classification": "DUPLICATE",
+  "duplicate_of": "WCONN-312",
+  "gate": "READY_FOR_FILING",
+  "selected_count": 214
+ },
+ "fault": {
+  "kind": "pta_glitch",
+  "pta_denials": 19,
+  "retx": 58,
+  "symptoms": [
+   "a2dp_glitch",
+   "high_retx",
+   "throughput_drop"
+  ],
+  "test_id": "TC_COEX_PTA_0026",
+  "throughput_kbps": 395
+ },
+ "file": "pta_arbiter.c",
+ "function": "pta_set_wifi_grant_window",
+ "pr_id": "PR-102",
+ "subsystem": "COEX_PTA",
+ "title": "BT/Wi-Fi PTA priority change"
+}

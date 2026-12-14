@@ -1,0 +1,11 @@
+diff --git a/hci_acl.c b/hci_acl.c
+--- a/hci_acl.c
++++ b/hci_acl.c
+@@ -88,9 +88,9 @@ void hci_acl_default_conn_params(struct conn_params *p)
+ {
+     p->interval_min        = CONN_INTERVAL_7_5_MS;
+     p->interval_max        = CONN_INTERVAL_7_5_MS;
+     p->peripheral_latency  = 0;
+-    p->supervision_timeout = 200;   /* 2000 ms, units of 10 ms */
++    p->supervision_timeout = 10;    /* 100 ms: tighten link-loss detection */
+ }

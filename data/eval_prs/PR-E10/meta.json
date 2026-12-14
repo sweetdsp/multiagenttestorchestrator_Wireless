@@ -1,0 +1,20 @@
+{
+ "author_notes": "Synthetic change to phy_set_tx_power.",
+ "diff_file": "change.diff",
+ "expected": {},
+ "fault": {
+  "interval_units": 24,
+  "kind": "hci_timeout",
+  "latency": 2,
+  "lsto_units": 10,
+  "pta_denials": 18,
+  "rssi": -88,
+  "status": "0x08",
+  "test_id": "TC_RF_PHY_0925"
+ },
+ "file": "rf_phy.c",
+ "function": "phy_set_tx_power",
+ "pr_id": "PR-E10",
+ "subsystem": "RF_PHY",
+ "title": "phy_set_tx_power change in rf_phy.c"
+}

@@ -1,0 +1,22 @@
+{
+ "author_notes": "Synthetic change to a2dp_pace_frames.",
+ "diff_file": "change.diff",
+ "expected": {},
+ "fault": {
+  "kind": "pta_glitch",
+  "pta_denials": 15,
+  "retx": 130,
+  "symptoms": [
+   "a2dp_glitch",
+   "high_retx",
+   "throughput_drop"
+  ],
+  "test_id": "TC_BT_A2DP_0303",
+  "throughput_kbps": 218
+ },
+ "file": "a2dp_source.c",
+ "function": "a2dp_pace_frames",
+ "pr_id": "PR-E08",
+ "subsystem": "BT_A2DP",
+ "title": "a2dp_pace_frames change in a2dp_source.c"
+}

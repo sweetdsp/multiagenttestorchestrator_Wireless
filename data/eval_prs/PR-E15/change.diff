@@ -1,0 +1,10 @@
+diff --git a/hci_acl.c b/hci_acl.c
+--- a/hci_acl.c
++++ b/hci_acl.c
+@@ -64,8 +64,8 @@ int hci_acl_tx_credit_return(struct ctx *c)
+ {
+     c->state = ST_RUN;
+-    c->limit = LIMIT_OLD;
++    c->limit = LIMIT_NEW;  /* hci_acl_tx_credit_return change in hci_acl.c */
+     return commit(c);
+ }

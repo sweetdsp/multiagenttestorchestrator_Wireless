@@ -1,0 +1,23 @@
+{
+ "author_notes": "Synthetic change to att_queue_prepare_write.",
+ "diff_file": "change.diff",
+ "expected": {},
+ "fault": {
+  "assert_location": "ble_att.c:778",
+  "heap_watermark": 2048,
+  "kind": "gatt_assert",
+  "pc": "0x08056425",
+  "symptoms": [
+   "crash",
+   "null_deref"
+  ],
+  "task": "ATT_RX",
+  "test_id": "TC_BLE_GATT_0736",
+  "write_len": 512
+ },
+ "file": "ble_att.c",
+ "function": "att_queue_prepare_write",
+ "pr_id": "PR-E06",
+ "subsystem": "BLE_GATT",
+ "title": "att_queue_prepare_write change in ble_att.c"
+}

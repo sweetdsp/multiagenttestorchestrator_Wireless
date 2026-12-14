@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v2_partB_8.6.8",
+ "keywords": "adaptive frequency hopping AFH channel map wifi 2.4 GHz coexistence avoid",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 2, Part B, 8.6.8",
+ "spec": "Bluetooth Core Specification",
+ "text": "Adaptive Frequency Hopping (AFH): a device can mark channels as bad and hop only over the good channels, so a 2.4 GHz Wi-Fi network sharing the band can be avoided. AFH reduces but does not remove time-domain coexistence conflicts.",
+ "title": "Adaptive frequency hopping",
+ "verified": false
+}

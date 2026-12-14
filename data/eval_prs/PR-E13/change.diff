@@ -1,0 +1,10 @@
+diff --git a/pta_arbiter.c b/pta_arbiter.c
+--- a/pta_arbiter.c
++++ b/pta_arbiter.c
+@@ -61,8 +61,8 @@ int pta_arbitrate_request(struct ctx *c)
+ {
+     c->state = ST_RUN;
+-    c->limit = LIMIT_OLD;
++    c->limit = LIMIT_NEW;  /* pta_arbitrate_request change in pta_arbiter.c */
+     return commit(c);
+ }

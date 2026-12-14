@@ -1,0 +1,29 @@
+{
+ "author_notes": "Refactor ATT buffer allocation to size from the negotiated MTU; remove duplicated checks.",
+ "diff_file": "change.diff",
+ "expected": {
+  "classification": "AMBIGUOUS",
+  "gate": "NEEDS_ENGINEER_TRIAGE",
+  "selected_count": 142,
+  "top_match": "WCONN-355"
+ },
+ "fault": {
+  "assert_location": "ble_gatt_server.c:287",
+  "heap_watermark": 1024,
+  "kind": "gatt_assert",
+  "pc": "0x0804A2C6",
+  "symptoms": [
+   "crash",
+   "null_deref",
+   "large_write"
+  ],
+  "task": "BLE_GATT_SRV",
+  "test_id": "TC_BLE_GATT_0536",
+  "write_len": 512
+ },
+ "file": "ble_gatt_server.c",
+ "function": "gatt_alloc_att_buffer",
+ "pr_id": "PR-103",
+ "subsystem": "BLE_GATT",
+ "title": "GATT MTU buffer refactor"
+}

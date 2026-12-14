@@ -1,0 +1,10 @@
+diff --git a/ble_smp.c b/ble_smp.c
+--- a/ble_smp.c
++++ b/ble_smp.c
+@@ -59,8 +59,8 @@ int smp_pairing_confirm(struct ctx *c)
+ {
+     c->state = ST_RUN;
+-    c->limit = LIMIT_OLD;
++    c->limit = LIMIT_NEW;  /* smp_pairing_confirm change in ble_smp.c */
+     return commit(c);
+ }

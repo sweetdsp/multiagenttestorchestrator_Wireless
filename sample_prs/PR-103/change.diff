@@ -1,0 +1,14 @@
+diff --git a/ble_gatt_server.c b/ble_gatt_server.c
+--- a/ble_gatt_server.c
++++ b/ble_gatt_server.c
+@@ -270,13 +270,12 @@ uint8_t *gatt_alloc_att_buffer(struct gatt_srv *s, uint16_t mtu)
+ {
+-    uint8_t *buf = pool_alloc(&s->att_pool, mtu);
+-    if (buf == NULL) {
+-        return NULL;
+-    }
++    /* refactor: size from negotiated MTU, one shared path */
++    uint8_t *buf = pool_alloc(&s->att_pool, s->att_mtu);
+     memset(buf, 0, mtu);
+     return buf;
+ }

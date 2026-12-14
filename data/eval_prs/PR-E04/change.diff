@@ -1,0 +1,10 @@
+diff --git a/coex_policy.c b/coex_policy.c
+--- a/coex_policy.c
++++ b/coex_policy.c
+@@ -61,8 +61,8 @@ int coex_apply_duty_cycle(struct ctx *c)
+ {
+     c->state = ST_RUN;
+-    c->limit = LIMIT_OLD;
++    c->limit = LIMIT_NEW;  /* coex_apply_duty_cycle change in coex_policy.c */
+     return commit(c);
+ }

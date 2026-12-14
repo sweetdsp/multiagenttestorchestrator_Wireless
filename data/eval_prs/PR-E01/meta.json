@@ -1,0 +1,20 @@
+{
+ "author_notes": "Synthetic change to ble_ll_conn_param_update.",
+ "diff_file": "change.diff",
+ "expected": {},
+ "fault": {
+  "interval_units": 40,
+  "kind": "hci_timeout",
+  "latency": 1,
+  "lsto_units": 20,
+  "pta_denials": 17,
+  "rssi": -84,
+  "status": "0x08",
+  "test_id": "TC_BLE_CONN_1060"
+ },
+ "file": "ble_ll_conn.c",
+ "function": "ble_ll_conn_param_update",
+ "pr_id": "PR-E01",
+ "subsystem": "BLE_ACL_LINK",
+ "title": "ble_ll_conn_param_update change in ble_ll_conn.c"
+}

@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v3_partG_4.8",
+ "keywords": "GATT characteristic write request command notification server ATT_MTU",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 3, Part G, 4.8",
+ "spec": "Bluetooth Core Specification",
+ "text": "A client writes a characteristic value with Write Request or Write Command; the server responds to a request. Notifications are sent by the server without a response and must respect the negotiated ATT_MTU.",
+ "title": "Characteristic value write and notification",
+ "verified": false
+}

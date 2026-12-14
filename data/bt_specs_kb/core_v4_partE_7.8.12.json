@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v4_partE_7.8.12",
+ "keywords": "supervision timeout connection interval latency create connection LSTO range minimum 100 ms 7.5 ms",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 4, Part E, 7.8.12",
+ "spec": "Bluetooth Core Specification",
+ "text": "LE Create Connection command. Connection_Interval_Min and Connection_Interval_Max range 0x0006 to 0x0C80 (7.5 ms to 4 s) in units of 1.25 ms. Max_Latency range 0x0000 to 0x01F3. Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2. Time = N * 10 ms.",
+ "title": "LE Create Connection command parameters",
+ "verified": false
+}

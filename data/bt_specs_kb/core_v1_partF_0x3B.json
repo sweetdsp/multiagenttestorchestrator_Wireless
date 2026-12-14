@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v1_partF_0x3B",
+ "keywords": "0x3B unacceptable connection parameters reject",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 1, Part F, 2",
+ "spec": "Bluetooth Core Specification",
+ "text": "Error code 0x3B, Unacceptable Connection Parameters: the requested connection parameters were rejected.",
+ "title": "Error code 0x3B Unacceptable Connection Parameters",
+ "verified": false
+}

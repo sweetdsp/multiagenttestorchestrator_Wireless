@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v1_partF_0x3E",
+ "keywords": "0x3E connection failed to be established first connection event initiator",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 1, Part F, 2",
+ "spec": "Bluetooth Core Specification",
+ "text": "Error code 0x3E, Connection Failed to be Established: the Link Layer did not receive a packet from the peer in the first connection event, so the connection was not established. Reported in LE Connection Complete.",
+ "title": "Error code 0x3E Connection Failed to be Established",
+ "verified": false
+}

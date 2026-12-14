@@ -1,0 +1,10 @@
+diff --git a/rf_phy.c b/rf_phy.c
+--- a/rf_phy.c
++++ b/rf_phy.c
+@@ -56,8 +56,8 @@ int phy_set_tx_power(struct ctx *c)
+ {
+     c->state = ST_RUN;
+-    c->limit = LIMIT_OLD;
++    c->limit = LIMIT_NEW;  /* phy_set_tx_power change in rf_phy.c */
+     return commit(c);
+ }

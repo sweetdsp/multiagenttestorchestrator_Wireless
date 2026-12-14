@@ -1,0 +1,12 @@
+diff --git a/pta_arbiter.c b/pta_arbiter.c
+--- a/pta_arbiter.c
++++ b/pta_arbiter.c
+@@ -141,10 +141,10 @@ void pta_set_wifi_grant_window(struct pta_ctx *c, uint32_t bt_prio)
+ {
+     c->bt_priority = bt_prio;
+-    c->wifi_tx_grant_us = 1500;
+-    c->bt_preempt_wifi  = true;
++    c->wifi_tx_grant_us = 4500;   /* give Wi-Fi TX a longer uninterrupted window */
++    c->bt_preempt_wifi  = false;
+     pta_commit(c);
+ }

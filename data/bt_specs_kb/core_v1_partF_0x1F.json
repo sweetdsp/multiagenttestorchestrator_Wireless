@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v1_partF_0x1F",
+ "keywords": "0x1F unspecified error",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 1, Part F, 2",
+ "spec": "Bluetooth Core Specification",
+ "text": "Error code 0x1F, Unspecified Error: no more specific error code applies.",
+ "title": "Error code 0x1F Unspecified Error",
+ "verified": false
+}

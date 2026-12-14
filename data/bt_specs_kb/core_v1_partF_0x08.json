@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v1_partF_0x08",
+ "keywords": "0x08 connection timeout disconnection complete supervision timeout link loss",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 1, Part F, 2",
+ "spec": "Bluetooth Core Specification",
+ "text": "Error code 0x08, Connection Timeout: the connection timed out because no valid packet was received within the supervision timeout. Reported in the Disconnection Complete event reason.",
+ "title": "Error code 0x08 Connection Timeout",
+ "verified": false
+}

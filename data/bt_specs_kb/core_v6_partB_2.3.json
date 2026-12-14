@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v6_partB_2.3",
+ "keywords": "sleep clock accuracy window widening drift anchor point missed events deep sleep",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 6, Part B, 2.3",
+ "spec": "Bluetooth Core Specification",
+ "text": "Each device declares a sleep clock accuracy. The receiver widens its listening window by the combined clock drift since the last anchor point, so large drift or a long interval with high latency can cause missed events.",
+ "title": "Sleep clock accuracy and window widening",
+ "verified": false
+}

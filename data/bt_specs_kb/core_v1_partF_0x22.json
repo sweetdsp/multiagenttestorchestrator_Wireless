@@ -1,0 +1,10 @@
+{
+ "chunk_id": "core_v1_partF_0x22",
+ "keywords": "0x22 response timeout procedure control link layer",
+ "provenance": "paraphrase; verify against the public spec before demo",
+ "section": "Vol 1, Part F, 2",
+ "spec": "Bluetooth Core Specification",
+ "text": "Error code 0x22, LMP Response Timeout / LL Response Timeout: a Link Layer control procedure did not receive the expected response within its 40 s procedure response timeout.",
+ "title": "Error code 0x22 LMP / LL Response Timeout",
+ "verified": false
+}

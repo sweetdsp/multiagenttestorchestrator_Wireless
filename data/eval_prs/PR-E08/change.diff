@@ -1,0 +1,10 @@
+diff --git a/a2dp_source.c b/a2dp_source.c
+--- a/a2dp_source.c
++++ b/a2dp_source.c
+@@ -56,8 +56,8 @@ int a2dp_pace_frames(struct ctx *c)
+ {
+     c->state = ST_RUN;
+-    c->limit = LIMIT_OLD;
++    c->limit = LIMIT_NEW;  /* a2dp_pace_frames change in a2dp_source.c */
+     return commit(c);
+ }

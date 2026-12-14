@@ -1,0 +1,20 @@
+{
+ "author_notes": "Synthetic change to hci_uart_rx_isr.",
+ "diff_file": "change.diff",
+ "expected": {},
+ "fault": {
+  "interval_units": 6,
+  "kind": "conn_failed",
+  "latency": 0,
+  "lsto_units": 200,
+  "pta_denials": 5,
+  "rssi": -60,
+  "status": "0x3E",
+  "test_id": "TC_HCI_TRN_0914"
+ },
+ "file": "hci_transport.c",
+ "function": "hci_uart_rx_isr",
+ "pr_id": "PR-E09",
+ "subsystem": "HCI_TRANSPORT",
+ "title": "hci_uart_rx_isr change in hci_transport.c"
+}
