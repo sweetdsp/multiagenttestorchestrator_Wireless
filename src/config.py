@@ -109,3 +109,11 @@ EVAL_GATES = {
     "duplicate_triage_min": 17,  # of 20, and no DUPLICATE labelled NEW
     "citation_adversarial_min": 5,  # of 5
 }
+
+# ----------------------------------------------------------------------------- log parsing (design 4.4)
+PTA_FAILURE_DENIALS_PER_S = 10  # peak denials/s at or above this marks a coexistence failure
+LARGE_WRITE_BYTES = 256  # crash-dump last ATT write at or above this tags the failure `large_write`
+BENIGN_DISCONNECT_REASONS = ("0x00", "0x16")  # success / terminated by local host: not a failure
+# symptom-tag thresholds used when building a failure signature (retrieval.py)
+SIGNATURE_THRESHOLDS = {"pta_high": 10, "low_rssi": -80, "short_lsto_ms": 200, "min_interval_ms": 10.0,
+                        "high_retx": 50, "throughput_drop_kbps": 500}

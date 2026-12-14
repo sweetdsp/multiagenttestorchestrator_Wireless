@@ -6,8 +6,8 @@ Phase checklist (design Section 8.3). Status: `[x]` done, `[ ]` todo, **NEXT** =
 - [x] Phase 1 — schemas.py (I1–I6) and config.py
 - [x] Phase 2 — data generators
 - [x] Phase 3 — DiffRiskAgent
-- [ ] Phase 4 — WirelessSimRunner + LogParsers  **NEXT**
-- [ ] Phase 5 — retrieval + DualModeLLMRouter
+- [x] Phase 4 — WirelessSimRunner + LogParsers
+- [ ] Phase 5 — retrieval + DualModeLLMRouter  **NEXT**
 - [ ] Phase 6 — LogTriageRCAAgent + JiraCopilotAgent
 - [ ] Phase 7 — GuardrailVerifierAgent + PipelineOrchestrator
 - [ ] Phase 8 — golden set + eval harness

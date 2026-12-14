@@ -1,0 +1,276 @@
+{
+ "fact_extraction": [
+  {
+   "case_id": "FX-HCI-1",
+   "expected": {
+    "conn_interval_ms": 7.5,
+    "hci_status_code": "0x08",
+    "hci_status_name": "Connection Timeout",
+    "log_line_refs": [
+     412,
+     418,
+     431
+    ],
+    "peripheral_latency": 0,
+    "rssi_dbm": -84,
+    "subsystem": "BLE_ACL_LINK",
+    "supervision_timeout_ms": 100.0,
+    "test_id": "TC_GOLD_HCI_01"
+   },
+   "format": "hci",
+   "log": "data/golden_logs/hci_01.log"
+  },
+  {
+   "case_id": "FX-HCI-2",
+   "expected": {
+    "conn_interval_ms": 30.0,
+    "hci_status_code": "0x3E",
+    "hci_status_name": "Connection Failed to be Established",
+    "log_line_refs": [
+     113,
+     120
+    ],
+    "peripheral_latency": 0,
+    "rssi_dbm": -71,
+    "subsystem": "BLE_ACL_LINK",
+    "supervision_timeout_ms": 2000.0,
+    "test_id": "TC_GOLD_HCI_02"
+   },
+   "format": "hci",
+   "log": "data/golden_logs/hci_02.log"
+  },
+  {
+   "case_id": "FX-HCI-3",
+   "expected": {
+    "conn_interval_ms": 15.0,
+    "hci_status_code": "0x3D",
+    "hci_status_name": "Connection Terminated due to MIC Failure",
+    "log_line_refs": [
+     300,
+     306,
+     319
+    ],
+    "peripheral_latency": 4,
+    "rssi_dbm": -58,
+    "subsystem": "BLE_ACL_LINK",
+    "supervision_timeout_ms": 1000.0,
+    "test_id": "TC_GOLD_HCI_03"
+   },
+   "format": "hci",
+   "log": "data/golden_logs/hci_03.log"
+  },
+  {
+   "case_id": "FX-HCI-4",
+   "expected": {
+    "conn_interval_ms": 50.0,
+    "hci_status_code": "0x08",
+    "hci_status_name": "Connection Timeout",
+    "log_line_refs": [
+     250,
+     256,
+     269
+    ],
+    "peripheral_latency": 3,
+    "rssi_dbm": -90,
+    "subsystem": "BLE_ACL_LINK",
+    "supervision_timeout_ms": 3000.0,
+    "test_id": "TC_GOLD_HCI_04"
+   },
+   "format": "hci",
+   "log": "data/golden_logs/hci_04.log"
+  },
+  {
+   "case_id": "FX-HCI-5",
+   "expected": {
+    "conn_interval_ms": 10.0,
+    "hci_status_code": "0x13",
+    "hci_status_name": "Remote User Terminated Connection",
+    "log_line_refs": [
+     180,
+     186,
+     199
+    ],
+    "peripheral_latency": 0,
+    "rssi_dbm": -66,
+    "subsystem": "BLE_ACL_LINK",
+    "supervision_timeout_ms": 500.0,
+    "test_id": "TC_GOLD_HCI_05"
+   },
+   "format": "hci",
+   "log": "data/golden_logs/hci_05.log"
+  },
+  {
+   "case_id": "FX-PTA-1",
+   "expected": {
+    "log_line_refs": [
+     13,
+     49,
+     52
+    ],
+    "pta_denials_per_s": 19,
+    "retransmissions": 58,
+    "subsystem": "COEX_PTA",
+    "symptom": "a2dp_glitch",
+    "test_id": "TC_GOLD_PTA_01",
+    "throughput_kbps": 395
+   },
+   "format": "pta",
+   "log": "data/golden_logs/pta_01.log"
+  },
+  {
+   "case_id": "FX-PTA-2",
+   "expected": {
+    "log_line_refs": [
+     9,
+     31,
+     34
+    ],
+    "pta_denials_per_s": 12,
+    "retransmissions": 80,
+    "subsystem": "COEX_PTA",
+    "symptom": "a2dp_glitch",
+    "test_id": "TC_GOLD_PTA_02",
+    "throughput_kbps": 300
+   },
+   "format": "pta",
+   "log": "data/golden_logs/pta_02.log"
+  },
+  {
+   "case_id": "FX-PTA-3",
+   "expected": {
+    "log_line_refs": [
+     13,
+     61
+    ],
+    "pta_denials_per_s": 25,
+    "retransmissions": 140,
+    "subsystem": "COEX_PTA",
+    "symptom": null,
+    "test_id": "TC_GOLD_PTA_03",
+    "throughput_kbps": 180
+   },
+   "format": "pta",
+   "log": "data/golden_logs/pta_03.log"
+  },
+  {
+   "case_id": "FX-PTA-4",
+   "expected": {
+    "log_line_refs": [
+     11,
+     29,
+     32
+    ],
+    "pta_denials_per_s": 10,
+    "retransmissions": 50,
+    "subsystem": "COEX_PTA",
+    "symptom": "a2dp_glitch",
+    "test_id": "TC_GOLD_PTA_04",
+    "throughput_kbps": 420
+   },
+   "format": "pta",
+   "log": "data/golden_logs/pta_04.log"
+  },
+  {
+   "case_id": "FX-PTA-5",
+   "expected": {
+    "log_line_refs": [
+     9,
+     67
+    ],
+    "pta_denials_per_s": 30,
+    "retransmissions": 95,
+    "subsystem": "COEX_PTA",
+    "symptom": null,
+    "test_id": "TC_GOLD_PTA_05",
+    "throughput_kbps": 210
+   },
+   "format": "pta",
+   "log": "data/golden_logs/pta_05.log"
+  },
+  {
+   "case_id": "FX-CRASH-1",
+   "expected": {
+    "assert_location": "ble_gatt_server.c:287",
+    "crash_pc": "0x0804A2C6",
+    "crash_task": "BLE_GATT_SRV",
+    "heap_watermark_bytes": 1024,
+    "log_line_refs": [
+     8
+    ],
+    "subsystem": "BLE_GATT",
+    "symptom": "crash,null_deref,large_write",
+    "test_id": "TC_GOLD_CRASH_01"
+   },
+   "format": "crash",
+   "log": "data/golden_logs/crash_01.log"
+  },
+  {
+   "case_id": "FX-CRASH-2",
+   "expected": {
+    "assert_location": "hci_transport.c:142",
+    "crash_pc": "0x08031F00",
+    "crash_task": "HCI_RX",
+    "heap_watermark_bytes": 2048,
+    "log_line_refs": [
+     8
+    ],
+    "subsystem": "BLE_GATT",
+    "symptom": "crash",
+    "test_id": "TC_GOLD_CRASH_02"
+   },
+   "format": "crash",
+   "log": "data/golden_logs/crash_02.log"
+  },
+  {
+   "case_id": "FX-CRASH-3",
+   "expected": {
+    "assert_location": "ble_att.c:512",
+    "crash_pc": "0x0805B8A4",
+    "crash_task": "ATT_RX",
+    "heap_watermark_bytes": 512,
+    "log_line_refs": [
+     8
+    ],
+    "subsystem": "BLE_GATT",
+    "symptom": "crash",
+    "test_id": "TC_GOLD_CRASH_03"
+   },
+   "format": "crash",
+   "log": "data/golden_logs/crash_03.log"
+  },
+  {
+   "case_id": "FX-CRASH-4",
+   "expected": {
+    "assert_location": "power_mgmt.c:88",
+    "crash_pc": "0x0802C010",
+    "crash_task": "PM_TASK",
+    "heap_watermark_bytes": 256,
+    "log_line_refs": [
+     8
+    ],
+    "subsystem": "BLE_GATT",
+    "symptom": "crash",
+    "test_id": "TC_GOLD_CRASH_04"
+   },
+   "format": "crash",
+   "log": "data/golden_logs/crash_04.log"
+  },
+  {
+   "case_id": "FX-CRASH-5",
+   "expected": {
+    "assert_location": "pta_arbiter.c:210",
+    "crash_pc": "0x0807D3E8",
+    "crash_task": "COEX_ARB",
+    "heap_watermark_bytes": 768,
+    "log_line_refs": [
+     8
+    ],
+    "subsystem": "BLE_GATT",
+    "symptom": "crash,null_deref,large_write",
+    "test_id": "TC_GOLD_CRASH_05"
+   },
+   "format": "crash",
+   "log": "data/golden_logs/crash_05.log"
+  }
+ ]
+}

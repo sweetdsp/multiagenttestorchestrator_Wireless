@@ -4,16 +4,7 @@ All values are synthetic."""
 
 from __future__ import annotations
 
-HCI_NAMES = {
-    "0x08": "Connection Timeout",
-    "0x13": "Remote User Terminated Connection",
-    "0x1F": "Unspecified Error",
-    "0x22": "LMP Response Timeout / LL Response Timeout",
-    "0x28": "Instant Passed",
-    "0x3B": "Unacceptable Connection Parameters",
-    "0x3D": "Connection Terminated due to MIC Failure",
-    "0x3E": "Connection Failed to be Established",
-}
+from src.hci_codes import HCI_STATUS_NAMES as HCI_NAMES  # noqa: E402
 
 
 def profile(subsystem, code=None, *, interval=None, latency=None, lsto=None, rssi=None, pta=None,
