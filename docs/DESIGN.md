@@ -4,7 +4,7 @@ Dec 14, 2026 · @SATHISH PANDIAN DHANASEKARA PANDIAN
 
 > **Living document.** v3 (as received) is preserved untouched in `docs/DESIGN_v3_original.md`. This file is updated in the same commit as the code it describes. Section 11 ("Implementation log") records every decision, deviation and measured number per build phase; sections 1–10 are corrected in place when the build proves them wrong.
 >
-> **Build status:** Phases 0–4 complete (skeleton, contracts, data, DiffRiskAgent, WirelessSimRunner + LogParsers). See `PROGRESS.md` for the live checklist.
+> **Build status:** Phases 0–5 complete (skeleton, contracts, data, DiffRiskAgent, WirelessSimRunner + LogParsers, retrieval + LLM router). See `PROGRESS.md` for the live checklist.
 
 ## What changed from v3 (v3.1, implementation)
 
@@ -434,3 +434,26 @@ Decisions made while building:
 - `pta_denials_per_s` is the peak count of `PTA_DENY` events in any whole second, `retransmissions` the peak of SCO + ACL retransmissions over the STAT windows.
 - Symptom tags the parsers emit as evidence: `a2dp_glitch`, `crash`, `null_deref`, `large_write` (last ATT write ≥ 256 bytes). Numeric tags such as `low_rssi` or `pta_high` are derived later, in the failure signature (Phase 5).
 - Fact-extraction gate: 15 golden logs (5 per format) in `data/golden_logs/`; expected values come from the generator parameters, never from the parser. All 15 match exactly.
+
+### Phase 5: retrieval and DualModeLLMRouter
+**Retrieval (`src/retrieval.py`).** `rank_bm25` indexes the 26 KB chunks and the Jira tickets. A failure signature is a set of tags built by one function for both new failures and past tickets: `sub:<subsystem>`, `hci:<code>`, `assert:<file>`, and derived tags `pta_high` (≥ 10 denials/s), `low_rssi` (≤ -80 dBm), `short_lsto` (≤ 200 ms), `min_interval` (≤ 10 ms), `high_retx` (≥ 50), `throughput_drop` (≤ 500 kbps) plus the parser's symptom tags. Thresholds are in `config.SIGNATURE_THRESHOLDS`.
+
+**Duplicate similarity** = 0.5 x Jaccard(signature tags) + 0.5 x TF-IDF cosine of the profile text, computed on a BM25 shortlist of 5 tickets. The Section 4.2 thresholds (0.85 / 0.65) apply to this number. Measured on the three demo PRs:
+
+| PR | Top ticket | Similarity | Class |
+| --- | --- | --- | --- |
+| PR-101 | WCONN-418 | see Section 3 example (below 0.65) | NEW_DEFECT |
+| PR-102 | WCONN-312 | 0.87 | DUPLICATE |
+| PR-103 | WCONN-355 | 0.72 | AMBIGUOUS |
+
+(These replace the v3 target values 0.42 / 0.91 / 0.74, which were illustrative; the build tunes synthetic tickets so each demo lands in its intended band with margin.)
+
+**Retrieval confidence input.** BM25 scores are mapped to 0..1 by `1 - exp(-score / 6)` (`config.BM25_NORMALISATION_SCALE`). The mapping is monotonic and deterministic, so the `retrieval` term of the confidence formula is reproducible.
+
+**Router (`src/llm_router.py`).** `complete(task, prompt, schema, offline=fn)` returns a validated Pydantic object, the tier used and the fallback reason. Behaviour as built:
+- `LLM_MODE=offline` (the default, forced in tests) returns tier 3 immediately.
+- OpenAI is tried only when both `OPENAI_API_KEY` and `OPENAI_MODEL` are set; Gemini likewise with `GEMINI_API_KEY` / `GEMINI_MODEL`. A missing key or model name is recorded as the fallback reason, not an error.
+- Failures that drop a tier: any exception, the 15 s timeout, and output that fails schema validation. Gemini retries up to 2 times with exponential back-off (2 s, 4 s) on 429 / RESOURCE_EXHAUSTED.
+- Hard `max_tokens` per task (risk_review 300, rca 600, jira_draft 500) come from `config.MAX_TOKENS`; the system prompt is a stable constant sent first so OpenAI prompt caching applies; live answers are cached on disk by hash of (task, tier, model, system, prompt, schema), so a demo replay costs nothing.
+- Every call appends a `TraceEntry` (tier, model, latency, tokens in/out, cost, cached, fallback reason); `totals()` feeds the dashboard.
+- `python -m scripts.list_models` lists the models your keys can use, which is how the `OPENAI_MODEL` default is chosen at setup time (Open item O-2).
