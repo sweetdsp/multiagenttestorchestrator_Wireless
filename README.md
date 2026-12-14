@@ -9,7 +9,7 @@ RAG-assisted root-cause analysis, and gated Jira defect triage.
 - **Three-tier LLM router:** OpenAI → Gemini free tier → Offline (BM25 + rule templates). Every gate is measured Offline, so results repeat exactly.
 - **Nothing reaches Jira without the verifier**, and live filing happens only on an explicit click.
 
-Docs: [docs/DESIGN.md](docs/DESIGN.md) (living design, with an implementation log) · [PROGRESS.md](PROGRESS.md) · [CLAUDE.md](CLAUDE.md) · original v3 in [docs/DESIGN_v3_original.md](docs/DESIGN_v3_original.md)
+Docs: **[docs/USER_GUIDE.md](docs/USER_GUIDE.md) (how to use this project)** · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (diagrams) · [docs/DESIGN.md](docs/DESIGN.md) (living design, with an implementation log) · [PROGRESS.md](PROGRESS.md) · [CLAUDE.md](CLAUDE.md) · original v3 in [docs/DESIGN_v3_original.md](docs/DESIGN_v3_original.md)
 
 ## Quick start
 ```bash
