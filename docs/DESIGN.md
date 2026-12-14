@@ -4,7 +4,7 @@ Dec 14, 2026 · @SATHISH PANDIAN DHANASEKARA PANDIAN
 
 > **Living document.** v3 (as received) is preserved untouched in `docs/DESIGN_v3_original.md`. This file is updated in the same commit as the code it describes. Section 11 ("Implementation log") records every decision, deviation and measured number per build phase; sections 1–10 are corrected in place when the build proves them wrong.
 >
-> **Build status:** Phases 0–5 complete (skeleton, contracts, data, DiffRiskAgent, WirelessSimRunner + LogParsers, retrieval + LLM router). See `PROGRESS.md` for the live checklist.
+> **Build status:** Phases 0–7 complete (everything except the 60-case eval harness, dashboard and live Jira adapter). See `PROGRESS.md` for the live checklist.
 
 ## What changed from v3 (v3.1, implementation)
 
@@ -96,7 +96,7 @@ Every handoff is one of six Pydantic models in `src/schemas.py`; no stage runs u
   "hci_status_name": "Connection Timeout",
   "conn_interval_ms": 7.5,
   "peripheral_latency": 0,
-  "supervision_timeout_ms": 100,
+  "supervision_timeout_ms": 100.0,
   "rssi_dbm": -84,
   "pta_denials_per_s": 19,
   "assert_location": null,
@@ -107,18 +107,18 @@ Every handoff is one of six Pydantic models in `src/schemas.py`; no stage runs u
 // I6 VerifiedTriageResult (includes the I4 and I5 content it audited)
 {
   "classification": "NEW_DEFECT",
-  "confidence": 0.87,
-  "confidence_breakdown": {"retrieval": 0.82, "grounding": 1.0, "rule_agreement": 0.80},
+  "confidence": 0.9541,
+  "confidence_breakdown": {"retrieval": 0.8853, "grounding": 1.0, "rule_agreement": 1.0},
   "spec_citations": [{
     "chunk_id": "core_v4_partE_7.8.12",
-    "text": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2"
+    "text": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
   }],
-  "root_cause_hypothesis": "PR-101 sets LSTO to the 100 ms spec minimum. At 7.5 ms interval this tolerates only ~13 consecutive missed connection events. With RSSI at -84 dBm and 19 PTA denials/s, consecutive misses exceed that budget and the link drops with 0x08.",
-  "duplicate_candidates": [{"jira_id": "WCONN-418", "similarity": 0.42, "status": "Closed - Different Root Cause"}],
+  "root_cause_hypothesis": "The test ended with HCI status 0x08 (Connection Timeout). The link supervision timeout is at the spec minimum of 100 ms. At a 7.5 ms connection interval this tolerates only about 13 consecutive missed connection events. RSSI of -84 dBm leaves little receive margin, so packets are missed. 19 PTA denials per second starve Bluetooth of connection events.",
+  "duplicate_candidates": [{"jira_id": "WCONN-418", "similarity": 0.46, "status": "Closed - Different Root Cause"}],
   "citation_check_passed": true,
   "gate_status": "READY_FOR_FILING",
   "approved_ticket": {
-    "summary": "[BLE/ACL] 0x08 Connection Timeout: LSTO at 100 ms minimum fails under -84 dBm RSSI and PTA denial spike",
+    "summary": "[BLE/ACL] 0x08 Connection Timeout: LSTO at 100 ms minimum under -84 dBm RSSI and PTA denial spike",
     "priority": "P1-High",
     "component": "FW-BLE-Controller"
   }
@@ -144,8 +144,8 @@ Each failure adds one plain-English line to `violation_reasons[]`, which the UI 
 \text{confidence} = 0.4 \cdot \text{retrieval} + 0.4 \cdot \text{grounding} + 0.2 \cdot \text{rule\_agreement}
 ```
 
-- retrieval: top BM25/embedding score of the cited spec chunk, normalized 0–1.
-- grounding: share of I5 `claims[]` that the verifier can trace to I3 or a KB chunk.
+- retrieval: BM25 score of the highest-scoring cited spec chunk, mapped to 0–1 by `1 - exp(-score / 14)` (embedding scores, if used in Live mode, are mapped the same way).
+- grounding: share of I5 `claims[]` that the verifier can trace to I3 or a KB chunk. The triage agent writes a preliminary I4 confidence (grounding = share of its citations found verbatim in the KB); the verifier recomputes the final value over the I5 claims and that is the value in I6.
 - rule\_agreement: 1.0 if the rule-based classifier agrees with the agent's classification, 0.5 if not.
 
 The LLM never sets confidence itself.
@@ -189,9 +189,9 @@ R(t) = 0.45 \cdot D(t) + 0.25 \cdot H(t) + 0.15 \cdot E(t) + 0.15 \cdot C(t)
 
 | Scenario | Simulated PR diff | DiffRiskAgent output (I2) | End-to-end outcome |
 | --- | --- | --- | --- |
-| PR-101: BLE supervision timeout tweak | `hci_acl.c` sets LSTO to 100 ms | 168 / 1,200 tests (14%), 86% box time saved | Injects 0x08 under -84 dBm and PTA denials; RCA cites LSTO minimum; READY\_FOR\_FILING |
-| PR-102: BT/Wi-Fi PTA priority change | `pta_arbiter.c` Wi-Fi TX grant window | 214 / 1,200 (18%), 82% saved | A2DP glitch + 19 PTA denials/s; matches WCONN-312 at 0.91; DUPLICATE |
-| PR-103: GATT MTU buffer refactor | `ble_gatt_server.c` ATT MTU allocation | 142 / 1,200 (12%), 88% saved | Null-deref assert on 512-byte write; P1 draft; top match 0.74, AMBIGUOUS; NEEDS\_ENGINEER\_TRIAGE |
+| PR-101: BLE supervision timeout tweak | `hci_acl.c` sets LSTO to 100 ms | 168 / 1,200 tests (14%), 85% box time saved | Injects 0x08 under -84 dBm and PTA denials; RCA cites LSTO minimum; READY\_FOR\_FILING |
+| PR-102: BT/Wi-Fi PTA priority change | `pta_arbiter.c` Wi-Fi TX grant window | 214 / 1,200 (18%), 82% saved | A2DP glitch + 19 PTA denials/s; matches WCONN-312 at 0.87; DUPLICATE |
+| PR-103: GATT MTU buffer refactor | `ble_gatt_server.c` ATT MTU allocation | 142 / 1,200 (12%), 88% saved | Null-deref assert on 512-byte write; P1 draft; top match WCONN-355 at 0.72, AMBIGUOUS; NEEDS\_ENGINEER\_TRIAGE |
 
 ### 4.4 Synthetic telemetry parsed into I3
 
@@ -369,7 +369,7 @@ If anything in the design is ambiguous, list the question in PROGRESS.md under
 
 1. Trigger PR-102 and show DiffRiskAgent cutting 1,200 tests to 214, with per-test reasons.
 2. Run WirelessSimRunner and open the frozen FailureFacts (I3).
-3. Watch LogTriageRCAAgent match WCONN-312 at 0.91 and mark DUPLICATE.
+3. Watch LogTriageRCAAgent match WCONN-312 at 0.87 and mark DUPLICATE.
 4. Switch to PR-103 and show the verifier routing an AMBIGUOUS match to engineer triage, with its reason.
 5. Show the 60-case scorecard and the router trace (OpenAI, Gemini or Offline per call).
 6. File PR-101's approved ticket to the live Jira demo project.
@@ -442,11 +442,11 @@ Decisions made while building:
 
 | PR | Top ticket | Similarity | Class |
 | --- | --- | --- | --- |
-| PR-101 | WCONN-418 | see Section 3 example (below 0.65) | NEW_DEFECT |
+| PR-101 | WCONN-418 | 0.46 | NEW_DEFECT |
 | PR-102 | WCONN-312 | 0.87 | DUPLICATE |
 | PR-103 | WCONN-355 | 0.72 | AMBIGUOUS |
 
-(These replace the v3 target values 0.42 / 0.91 / 0.74, which were illustrative; the build tunes synthetic tickets so each demo lands in its intended band with margin.)
+(These replace the v3 target values 0.42 / 0.91 / 0.74, which were illustrative; the synthetic tickets are tuned so each demo lands in its intended band with margin: PR-102 clears the 0.85 line by 0.02, PR-101 sits 0.19 under 0.65.)
 
 **Retrieval confidence input.** BM25 scores are mapped to 0..1 by `1 - exp(-score / 14)` (`config.BM25_NORMALISATION_SCALE`). The mapping is monotonic and deterministic, so the `retrieval` term of the confidence formula is reproducible.
 
@@ -457,3 +457,21 @@ Decisions made while building:
 - Hard `max_tokens` per task (risk_review 300, rca 600, jira_draft 500) come from `config.MAX_TOKENS`; the system prompt is a stable constant sent first so OpenAI prompt caching applies; live answers are cached on disk by hash of (task, tier, model, system, prompt, schema), so a demo replay costs nothing.
 - Every call appends a `TraceEntry` (tier, model, latency, tokens in/out, cost, cached, fallback reason); `totals()` feeds the dashboard.
 - `python -m scripts.list_models` lists the models your keys can use, which is how the `OPENAI_MODEL` default is chosen at setup time (Open item O-2).
+
+### Phase 6: LogTriageRCAAgent and JiraCopilotAgent
+**Classification is always rule-based.** The class in I4 comes from the Section 4.2 thresholds applied to the top similarity. In Live mode the LLM also proposes a class (`agent_classification`); disagreement does not change the class, it lowers `rule_agreement` to 0.5 and therefore the confidence. This keeps the AMBIGUOUS band authoritative.
+
+**Offline RCA.** The hypothesis is assembled from fact-driven clauses. A clause that needs a spec chunk is emitted only if retrieval returned that chunk (BM25 top 8, plus the exact error-code clause `core_v1_partF_<code>` as a deterministic anchor), so the offline text can never cite what it did not retrieve. Each citation quotes the sentence of the chunk that best matches the clauses citing it, always a verbatim substring. The PR-101 hypothesis reproduces the design's reasoning: LSTO at the 100 ms spec minimum, 7.5 ms interval tolerating about 13 consecutive missed events (100 / 7.5, rounded down), -84 dBm RSSI and 19 PTA denials/s.
+
+**Retrieval failure policy.** If BM25 retrieval raises or returns nothing, I4 is AMBIGUOUS with confidence 0.
+
+**JiraCopilotAgent.** Claims in I5 are built by code from I3 and I4 (`hci_status`, `metric`, `assert_location`, `spec_quote`, `duplicate_ref`), so a genuine draft carries only traceable claims. Priority rule: any assert, or HCI status 0x08 / 0x3E / 0x3D, is P1-High (severity Major); everything else is P2-Medium (Minor). `linked_issue_id` is set only for DUPLICATE; an AMBIGUOUS match is shown in the evidence block but never linked. Component comes from `config.SUBSYSTEM_TO_COMPONENT`. In Live mode the LLM may rewrite only the summary and repro steps.
+
+### Phase 7: GuardrailVerifierAgent and PipelineOrchestrator
+**Claim tracing.** Each claim kind has its own check: `hci_status` equals the I3 code; `metric` equals the named I3 field numerically; `assert_location` equals I3; `spec_quote` names an existing chunk and the quote is a verbatim substring (whitespace-normalised) of it; `duplicate_ref` was among the retrieved candidates. Beyond claims, the verifier scans the free text (summary, evidence, repro steps, hypothesis) for hex codes and `WCONN-n` ids and requires each to trace to I3, a cited clause or a retrieved candidate. Numbers in prose are not scanned (derived values such as "about 13 events" are legitimate); numbers matter in structured claims.
+
+**Gate.** The four Section 3 rules, each adding one plain-English line to `violation_reasons`; the audit trail records every check with pass/fail and detail. PR-101: confidence 0.95 (retrieval 0.89, grounding 1.0, rule agreement 1.0), READY_FOR_FILING. PR-102: DUPLICATE of WCONN-312, READY_FOR_FILING with the link. PR-103: top match WCONN-355 at 0.72 is AMBIGUOUS, so NEEDS_ENGINEER_TRIAGE with "Top duplicate WCONN-355 has similarity 0.72, inside the ambiguous band 0.65 to 0.85; an engineer must decide whether it is a duplicate."
+
+**Adversarial drafts.** 5 labelled drafts (invented HCI code, invented RSSI, misquoted clause, invented clause id, invented duplicate reference) live in `data/golden_eval_set.json` and each ends NEEDS_ENGINEER_TRIAGE with the matching reason.
+
+**Orchestrator.** `src/orchestrator.py` runs VALIDATE → DIFF_RISK → SIMULATE → PARSE → TRIAGE → DRAFT → VERIFY with a `StageRecord` (contract, status, ms, router tier, tokens, detail) per stage. An empty or unparsable diff halts at I1 with a validation message. A failing triage stage falls back to AMBIGUOUS / confidence 0. If the injected fault test was not selected, the run reports "fault not caught by the selected tests" instead of inventing a failure.

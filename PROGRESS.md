@@ -8,9 +8,9 @@ Phase checklist (design Section 8.3). Status: `[x]` done, `[ ]` todo, **NEXT** =
 - [x] Phase 3 — DiffRiskAgent
 - [x] Phase 4 — WirelessSimRunner + LogParsers
 - [x] Phase 5 — retrieval + DualModeLLMRouter
-- [ ] Phase 6 — LogTriageRCAAgent + JiraCopilotAgent  **NEXT**
-- [ ] Phase 7 — GuardrailVerifierAgent + PipelineOrchestrator
-- [ ] Phase 8 — golden set + eval harness
+- [x] Phase 6 — LogTriageRCAAgent + JiraCopilotAgent
+- [x] Phase 7 — GuardrailVerifierAgent + PipelineOrchestrator
+- [ ] Phase 8 — golden set + eval harness  **NEXT**
 - [ ] Phase 9 — Streamlit dashboard
 - [ ] Phase 10 — Jira Cloud adapter + demo script
 
