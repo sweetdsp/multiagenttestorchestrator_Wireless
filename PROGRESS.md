@@ -21,6 +21,7 @@ All phases of design Section 8.3 are implemented. `make ci` (lint, unit tests, d
 
 - Spec KB verified against the public Core Spec HTML on bluetooth.com. Unverified: `core_v6_partA_rf`, `coex_pta_overview`, `a2dp_v1.3_sbc_streaming`. `chunk_id` is a stable key; `section` in each chunk is the real location.
 
+- Static Vercel dashboard in `web/` (`make web`, `make web-check`); deploy with Root Directory `web`.
 - Architecture diagrams (Mermaid): `docs/ARCHITECTURE.md`.
 - User guide: `docs/USER_GUIDE.md` (install, commands, dashboard, own PRs, live LLM and Jira).
 

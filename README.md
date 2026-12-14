@@ -43,6 +43,9 @@ LLM_MODE=live make demo                # make eval-live prints the tier used per
 3. `export JIRA_BASE_URL=https://<site>.atlassian.net JIRA_EMAIL=<you> JIRA_API_TOKEN=<token> JIRA_PROJECT_KEY=WCONN`
 4. In *Jira Review* choose "Jira Cloud demo site" and click **File to Jira**. Duplicates are linked with the `Duplicate` link type.
 
+## Deploy to Vercel (static dashboard)
+`web/` is a static copy of the dashboard (Streamlit cannot run on Vercel). Import the repo in Vercel and set **Root Directory** to `web`. Details in [docs/USER_GUIDE.md](docs/USER_GUIDE.md) section 12.
+
 ## Layout
 ```
 src/            schemas (I1-I6), config, orchestrator, llm_router, retrieval, evaluation, agents/, tools/, integrations/
@@ -50,5 +53,6 @@ data/           generated catalog, history, KB, Jira history, golden set (seeded
 sample_prs/     PR-101 / PR-102 / PR-103 (change.diff + meta.json)
 scripts/        deterministic data generators, list_models, eval_live
 app/            Streamlit dashboard (Home + 4 pages)
+web/            static dashboard for Vercel (index.html, data.json, vercel.json)
 tests/          unit/ and eval/
 ```
