@@ -14,7 +14,7 @@ Dec 14, 2026 · @SATHISH PANDIAN DHANASEKARA PANDIAN
 | I1 PRDiffPayload | `diff_hunks[]` | `DiffHunk` objects: file, header, enclosing function, added and removed lines |
 | I6 VerifiedTriageResult | Gate fields only | Also carries the audited I4 content (classification, confidence, citations, hypothesis, duplicates) as shown in the Section 3 example |
 | PR-101/102/103 box-time saved | 86% / 82% / 88% (test-count based) | Selected counts are exactly 168 / 214 / 142; box-hour savings are computed from per-test durations: 85.3% / 81.8% / 87.9% |
-| Spec KB | "exact clause text" | Chunks are paraphrases written without the PDF and carry `verified: false`; you must check them against the public spec before an interview (Open item O-1) |
+| Spec KB | "exact clause text" | 23 of 26 chunks were checked against the public Core Spec HTML (5.4 / 6.2) and now hold copied clause sentences (`verified: true`, with `verified_against` and `fidelity`). 3 are not Core clauses or could not be fetched and stay `verified: false` (Section 12, O-1) |
 | LLM model names | Phase 5 picks a default | No default is baked in. `OPENAI_MODEL` / `GEMINI_MODEL` must be set to enable a live tier; otherwise the router records the reason and falls through (Open item O-2) |
 
 ## What changed from v2
@@ -111,7 +111,7 @@ Every handoff is one of six Pydantic models in `src/schemas.py`; no stage runs u
   "confidence_breakdown": {"retrieval": 0.8853, "grounding": 1.0, "rule_agreement": 1.0},
   "spec_citations": [{
     "chunk_id": "core_v4_partE_7.8.12",
-    "text": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+    "text": "Supervision_Timeout: Time = N × 10 ms, Range 0x000A to 0x0C80, Time Range 100 ms to 32 s."
   }],
   "root_cause_hypothesis": "The test ended with HCI status 0x08 (Connection Timeout). The link supervision timeout is at the spec minimum of 100 ms. At a 7.5 ms connection interval this tolerates only about 13 consecutive missed connection events. RSSI of -84 dBm leaves little receive margin, so packets are missed. 19 PTA denials per second starve Bluetooth of connection events.",
   "duplicate_candidates": [{"jira_id": "WCONN-418", "similarity": 0.46, "status": "Closed - Different Root Cause"}],
@@ -275,7 +275,7 @@ multiagenttestorchestrator_Wireless/
 │   ├── test_catalog.json         # 1,200 tests
 │   ├── dependency_map.json       # symbol/file -> tests
 │   ├── historical_runs.sqlite    # 36,000 rows (30 runs x 1,200 tests)
-│   ├── bt_specs_kb/              # 26 spec chunks, one JSON per clause (verified=false, see O-1)
+│   ├── bt_specs_kb/              # 26 spec chunks, one JSON per clause (23 verified against the public spec, 3 not; see O-1)
 │   ├── jira_history.json         # 20 synthetic past Jiras (WCONN-*)
 │   ├── log_formats.md            # grammar for the 3 synthetic log formats
 │   ├── golden_logs/              # 15 labelled logs for the fact-extraction gate
@@ -508,13 +508,34 @@ How the cases are built: selection pairs replay each PR through DiffRiskAgent an
 ### Phase 10: Jira adapters and demo script
 `src/integrations/jira_adapter.py`: `MockJiraAdapter` writes `runs/jira_outbox/*.json`; `JiraCloudAdapter` posts to `/rest/api/3/issue` with basic auth (email + API token), an Atlassian Document Format description, the priority mapped through `config.PRIORITY_TO_JIRA`, labels for component and PR, and a `Duplicate` issue link for DUPLICATE tickets. Both adapters raise `NotApprovedError` for anything that is not READY_FOR_FILING, and the live adapter also refuses unless `confirmed=True`, which only the dashboard click passes. Errors never echo the token. Tests use a fake HTTP object, so no network is touched. The 5-minute walkthrough is in `README.md`.
 
+### KB verification (post-merge, open item O-1)
+Each Core chunk was compared with the public Core Spec HTML on bluetooth.com (Vol 4 Part E from 6.2; the rest from 5.4 and 6.2 Link Layer). Chunk text now copies clause sentences; `verified`, `verified_against`, `fidelity` (`verbatim` or `checked_paraphrase`) and `provenance` are stored per chunk. Findings:
+
+| Chunk | Finding | Fix |
+| --- | --- | --- |
+| `core_v4_partE_7.8.12` | Section confirmed. The earlier single sentence merged two statements; the spec has a range table plus the sentence "The Supervision_Timeout in milliseconds shall be larger than (1 + Max_Latency) × Connection_Interval_Max × 2, where Connection_Interval_Max is given in milliseconds." | Chunk now holds both, verbatim. Golden quote `QUOTE_7812` and adversarial case ADV-3 (now larger to smaller) updated |
+| `core_v4_partE_7.8.18` | Section confirmed. The "Controller shall reject" claim is not in the clause; the formula also includes Subrate_Factor | Rewritten from the clause |
+| Vol 1 Part F error codes | Wording and codes confirmed; real subsections are 2.8, 2.19, 2.31, 2.34, 2.40, 2.56, 2.58, 2.59. The "40 s" figure for 0x22 and the "first connection event" wording for 0x3E were not in the spec | Replaced with the spec text; `section` fields made specific |
+| `core_v6_partB_4.5.2` | Section confirmed; the formula now includes connSubrateFactor | Spec text copied. The "T / I missed events" count stays in the RCA agent as derived arithmetic |
+| `core_v6_partB_4.5.7` | Wrong section: 4.5.7 is Sleep clock accuracy; Connection Update is 5.1.1 | `section` fixed, `chunk_id` kept as a stable key |
+| `core_v6_partB_2.3` | Wrong section: 2.3 is the advertising PDU; sleep clock accuracy and window widening are 4.5.7 and 4.2.4 | `section` fixed |
+| `core_v2_partB_4.4` | Wrong section: SCO and eSCO packets are 6.5.2 and 6.5.3 | `section` fixed, spec text copied |
+| `core_v2_partB_8.6.8` | 8.6.8 is channel classification; the AFH text is in 2.3. Wi-Fi-avoidance wording was not spec text | `section` fixed, non-spec claims removed |
+| `core_v3_partF_3.2.9` / `3.2.8` / `3.4.6` | 512-octet rule confirmed. The default ATT_MTU of 23 is in Vol 3 Part G 5.2.1, not Part F. "Prepare Queue Full" (0x09) confirmed | Rewritten from the clauses |
+| `core_v3_partG_4.8` | 4.8 is Characteristic Value Read; write and notification are 4.9 and 4.10 | `section` fixed |
+| `core_v3_partH_3.5` | The MIC and packet-counter sentence is link-layer encryption, not SMP; Pairing Confirm is 3.5.3 | Sentence removed |
+| `core_v4_partA_h4`, `core_v4_partE_4.1` | Confirmed | Spec text copied |
+| `core_v6_partA_rf`, `coex_pta_overview`, `a2dp_v1.3_sbc_streaming` | Not checked | Left `verified: false` with the reason in `provenance` |
+
+`chunk_id` values were not renamed (tests, goldens and citations key on them); `section` is the authoritative location. Retrieval now cites the range sentence of 7.8.12 for the PR-101 RCA, which matches the "100 ms spec minimum" clause better. Gates are unchanged: selection 19/20, fact extraction 15/15, duplicate triage 19/20, citation grounding 5/5.
+
 **Not done in this build (needs you):** one real filing to your WCONN project. See Section 12.
 
 ## 12. Open items for the owner
 
 | ID | Item | Why it is open | What to do |
 | --- | --- | --- | --- |
-| O-1 | Spec KB text | The 26 chunks in `data/bt_specs_kb/` are paraphrases written without access to the Core Spec PDF and are marked `verified: false`. Section numbers (for example Vol 4 Part E 7.8.12, Vol 6 Part B 4.5.2) and the quoted sentence in the Section 3 example must be checked against the public spec | Compare each chunk with the spec, correct `scripts/kb_chunks.py`, set `verified` to true, run `make data` then `make ci` |
+| O-1 | Spec KB text | Done for 23 of 26 chunks (see Section 11, "KB verification"). Still `verified: false`: `core_v6_partA_rf` (Vol 6 Part A page could not be fetched), `coex_pta_overview` (IEEE 802.15.2 concept, not a Core clause), `a2dp_v1.3_sbc_streaming` (A2DP profile spec not fetched). Verification used the public HTML on bluetooth.com, not the licensed PDF; the section numbers differ between Core versions, so re-check if you cite a different version | Optional: check those 3 chunks, set `verified` to true in `scripts/kb_chunks.py`, `make data`, `make ci` |
 | O-2 | Live LLM models | The sandbox `OPENAI_API_KEY` returned 401 (expired); no Gemini key was present. No model default is baked in | New key, `python -m scripts.list_models`, set `OPENAI_MODEL` / `GEMINI_MODEL`, then `make eval-live` (informational) |
 | O-3 | Live Jira filing | Needs your Atlassian site and token | Follow the README steps and file PR-101 once |
 | O-4 | Live-mode prompts | The Live prompts and schemas are tested only with mocked clients (no key worked in the sandbox) | Run `make eval-live` with working keys and review the traces |

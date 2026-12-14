@@ -60,8 +60,8 @@ def fact_extraction_cases() -> tuple[list[dict], dict[str, bytes]]:
 FACTS_101 = dict(test_id="TC_BLE_CONN_0412", subsystem="BLE_ACL_LINK", hci_status_code="0x08", hci_status_name="Connection Timeout",
                  conn_interval_ms=7.5, peripheral_latency=0, supervision_timeout_ms=100.0, rssi_dbm=-84, pta_denials_per_s=19,
                  raw_log_path="runs/PR-101/TC_BLE_CONN_0412/hci.log", log_line_refs=[412, 418, 431])
-QUOTE_7812 = ("Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than "
-              "(1 + Max_Latency) * Connection_Interval_Max * 2.")
+QUOTE_7812 = ("The Supervision_Timeout in milliseconds shall be larger than (1 + Max_Latency) × Connection_Interval_Max × 2, "
+              "where Connection_Interval_Max is given in milliseconds.")
 ASSESS_101 = dict(
     classification="NEW_DEFECT", confidence=0.95, confidence_breakdown=dict(retrieval=0.9, grounding=1.0, rule_agreement=1.0),
     root_cause_hypothesis="The link supervision timeout is at the spec minimum of 100 ms. RSSI of -84 dBm leaves little receive margin.",
@@ -95,9 +95,9 @@ def adversarial_cases() -> list[dict]:
              facts=FACTS_101, assessment=ASSESS_101, draft=_draft(mut(0, None, "0x3F"))),
         dict(case_id="ADV-2-fake-number", plant="RSSI -60 dBm not in the parsed log", expect="rssi_dbm",
              facts=FACTS_101, assessment=ASSESS_101, draft=_draft(mut(1, None, "-60"))),
-        dict(case_id="ADV-3-misquoted-clause", plant="spec quote altered (32 s -> 64 s)", expect="verbatim",
+        dict(case_id="ADV-3-misquoted-clause", plant="spec quote altered (larger -> smaller)", expect="verbatim",
              facts=FACTS_101, assessment=ASSESS_101,
-             draft=_draft(mut(3, None, QUOTE_7812.replace("32 s", "64 s")))),
+             draft=_draft(mut(3, None, QUOTE_7812.replace("larger than", "smaller than")))),
         dict(case_id="ADV-4-invented-clause-id", plant="clause id that is not in the KB", expect="does not exist",
              facts=FACTS_101, assessment=ASSESS_101, draft=_draft(mut(3, None, QUOTE_7812, chunk_id="core_v4_partE_9.9.9"))),
         dict(case_id="ADV-5-invented-duplicate", plant="duplicate_ref WCONN-999 never retrieved", expect="WCONN-999",

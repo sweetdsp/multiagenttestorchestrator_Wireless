@@ -1,10 +1,12 @@
 {
  "chunk_id": "coex_pta_overview",
+ "fidelity": "unverified",
  "keywords": "PTA packet traffic arbitration wifi bluetooth grant deny priority coexistence denials starve glitch a2dp",
- "provenance": "paraphrase; verify against the public spec before demo",
+ "provenance": "Not a Bluetooth Core clause: general IEEE 802.15.2 coexistence concept. Not checked against that standard.",
  "section": "PTA",
  "spec": "IEEE 802.15.2 (coexistence recommended practice) concepts",
  "text": "Packet Traffic Arbitration (PTA): when Bluetooth and Wi-Fi share one antenna or the 2.4 GHz band, an arbiter grants or denies each radio's transmit request by priority. Frequent denials of Bluetooth requests while Wi-Fi transmits starve Bluetooth links, causing missed connection events, retransmissions and audio glitches.",
  "title": "Packet traffic arbitration between Bluetooth and Wi-Fi",
- "verified": false
+ "verified": false,
+ "verified_against": ""
 }

@@ -30,7 +30,7 @@ def test_pr101_rca_reasoning_matches_design(triage, tmp_path):
     cites = {c.chunk_id for c in a.spec_citations}
     assert {"core_v4_partE_7.8.12", "core_v6_partB_4.5.2", "core_v1_partF_0x08"} <= cites
     quote = next(c.text for c in a.spec_citations if c.chunk_id == "core_v4_partE_7.8.12")
-    assert "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s)" in quote
+    assert "Range 0x000A to 0x0C80" in quote and "100 ms to 32 s" in quote
 
 
 def test_confidence_formula_and_llm_never_sets_it():

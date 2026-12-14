@@ -1,10 +1,12 @@
 {
  "chunk_id": "core_v3_partH_3.5",
+ "fidelity": "verbatim",
  "keywords": "SMP pairing confirm key generation MIC nonce packet counter encryption",
- "provenance": "paraphrase; verify against the public spec before demo",
- "section": "Vol 3, Part H, 3.5",
+ "provenance": "The earlier draft's MIC and packet-counter sentence is link-layer encryption, not SMP, and was removed.",
+ "section": "Vol 3, Part H, 3.5.3",
  "spec": "Bluetooth Core Specification",
- "text": "Pairing Confirm: each side sends a confirm value computed from its random value and pairing parameters; the peer verifies it after receiving the random value. Encryption keys derived afterwards protect each link-layer packet with a message integrity check, using a per-direction packet counter as part of the nonce.",
- "title": "SMP pairing confirm and key generation",
- "verified": false
+ "text": "The Pairing Confirm command is used by both devices to send the confirm value to the peer device. The initiating device starts key generation by sending the Pairing Confirm command to the responding device.",
+ "title": "SMP Pairing Confirm",
+ "verified": true,
+ "verified_against": "Core 5.4 HTML (bluetooth.com)"
 }

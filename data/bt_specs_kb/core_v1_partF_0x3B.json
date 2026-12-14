@@ -1,10 +1,12 @@
 {
  "chunk_id": "core_v1_partF_0x3B",
+ "fidelity": "verbatim",
  "keywords": "0x3B unacceptable connection parameters reject",
- "provenance": "paraphrase; verify against the public spec before demo",
- "section": "Vol 1, Part F, 2",
+ "provenance": "",
+ "section": "Vol 1, Part F, 2.56",
  "spec": "Bluetooth Core Specification",
- "text": "Error code 0x3B, Unacceptable Connection Parameters: the requested connection parameters were rejected.",
+ "text": "Unacceptable Connection Parameters (0x3B): The Unacceptable Connection Parameters error code indicates that the remote device either terminated the connection or rejected a request because of one or more unacceptable connection parameters.",
  "title": "Error code 0x3B Unacceptable Connection Parameters",
- "verified": false
+ "verified": true,
+ "verified_against": "Core 5.4 HTML (bluetooth.com)"
 }

@@ -1,10 +1,12 @@
 {
  "chunk_id": "core_v6_partB_4.5.1",
+ "fidelity": "verbatim",
  "keywords": "connection event peripheral latency skip central transmit anchor point",
- "provenance": "paraphrase; verify against the public spec before demo",
+ "provenance": "Peripheral-latency wording from the earlier draft was not found in 4.5.1 and was removed; the latency term appears in the 4.5.2 formula.",
  "section": "Vol 6, Part B, 4.5.1",
  "spec": "Bluetooth Core Specification",
- "text": "Connection events: the central transmits at the start of each connection event. Peripheral latency allows the peripheral to skip up to connPeripheralLatency consecutive connection events without listening, which lengthens the effective time between packets the supervision timer sees.",
- "title": "Connection events and peripheral latency",
- "verified": false
+ "text": "The Link Layer in the Connection state shall only transmit Data Physical Channel PDUs in connection events. Each connection event normally contains at least one packet sent by the Central. The Central can, however, completely fail to transmit in a connection event due to scheduling conflicts or the effect of the subrate factor, but shall transmit at least one Data Channel PDU within each supervision timeout period.",
+ "title": "Connection events",
+ "verified": true,
+ "verified_against": "Core 5.4 HTML (bluetooth.com)"
 }

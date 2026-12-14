@@ -19,5 +19,7 @@ All phases of design Section 8.3 are implemented. `make ci` (lint, unit tests, d
 - Everything under `data/` and `sample_prs/` is generated: edit `scripts/`, run `make data`, commit the result. `make data-check` guards drift.
 - Measured results: selection 19 / 20 (one designed miss), median box time saved 83.8%, fact extraction 15 / 15, duplicate triage 19 / 20 (0 DUPLICATE labelled NEW), citation grounding 5 / 5 with 0 ungrounded claims in any READY draft.
 
+- Spec KB verified against the public Core Spec HTML on bluetooth.com. Unverified: `core_v6_partA_rf`, `coex_pta_overview`, `a2dp_v1.3_sbc_streaming`. `chunk_id` is a stable key; `section` in each chunk is the real location.
+
 ## Open questions
-See Section 12 of docs/DESIGN.md: O-1 verify KB spec text, O-2 live model names / expired OpenAI key, O-3 first real Jira filing, O-4 review Live-mode prompts with working keys, O-5 optional hosting.
+See Section 12 of docs/DESIGN.md: O-1 (KB spec text: 23 of 26 chunks verified, 3 left unverified; see design Section 11 "KB verification"), O-2 live model names / expired OpenAI key, O-3 first real Jira filing, O-4 review Live-mode prompts with working keys, O-5 optional hosting.

@@ -1,10 +1,12 @@
 {
  "chunk_id": "core_v6_partB_4.5.7",
+ "fidelity": "checked_paraphrase",
  "keywords": "connection update instant LL_CONNECTION_UPDATE_IND event counter wrap",
- "provenance": "paraphrase; verify against the public spec before demo",
- "section": "Vol 6, Part B, 4.5.7",
+ "provenance": "Real section is 5.1.1 (4.5.7 is Sleep clock accuracy). chunk_id is kept as a stable key. First two sentences are verbatim from 5.1.1; the third combines the verbatim 0x28 description from Vol 1 Part F 2.40.",
+ "section": "Vol 6, Part B, 5.1.1",
  "spec": "Bluetooth Core Specification",
- "text": "Connection Update procedure: the central sends LL_CONNECTION_UPDATE_IND containing an Instant. The new parameters apply at the connection event whose counter equals the Instant; an instant that is already in the past is an error.",
- "title": "Connection update and instant",
- "verified": false
+ "text": "The Central or Peripheral may update the Link Layer parameters for a connection (connInterval, connPeripheralLatency, and connSupervisionTimeout). If the Central, the Peripheral, or both do not support the Connection Parameters Request procedure, then the Central shall send an LL_CONNECTION_UPDATE_IND PDU. An LL PDU that includes an instant cannot be performed because the instant when this would have occurred has passed: this is reported as error code Instant Passed (0x28).",
+ "title": "Connection Update procedure",
+ "verified": true,
+ "verified_against": "Core 5.4 HTML (bluetooth.com)"
 }

@@ -1,10 +1,12 @@
 {
  "chunk_id": "core_v6_partA_rf",
+ "fidelity": "unverified",
  "keywords": "receiver sensitivity RSSI transmit power packet error rate weak signal PHY",
- "provenance": "paraphrase; verify against the public spec before demo",
+ "provenance": "Vol 6 Part A (RF PHY) page could not be retrieved; receiver-sensitivity claims are unchecked.",
  "section": "Vol 6, Part A",
  "spec": "Bluetooth Core Specification",
  "text": "LE receivers must meet a minimum sensitivity; when received signal strength falls toward that level, packet error rate rises quickly. Lower transmit power or a weak link therefore increases missed packets.",
  "title": "Receiver sensitivity and transmit power",
- "verified": false
+ "verified": false,
+ "verified_against": ""
 }

@@ -1,10 +1,12 @@
 {
  "chunk_id": "core_v4_partA_h4",
+ "fidelity": "verbatim",
  "keywords": "HCI UART transport H4 flow control RTS CTS overrun packet indicator",
- "provenance": "paraphrase; verify against the public spec before demo",
- "section": "Vol 4, Part A, 2",
+ "provenance": "",
+ "section": "Vol 4, Part A, 2-4",
  "spec": "Bluetooth Core Specification",
- "text": "The UART transport carries HCI packets with a one-octet packet indicator. Flow control with RTS/CTS prevents the receiver from being overrun; a receiver that cannot keep up will lose octets and desynchronise the stream.",
+ "text": "The HCI packet indicator shall be sent immediately before the HCI packet. Flow control with RTS/CTS is used to prevent temporary UART buffer overrun. A loss of synchronization means that an incorrect HCI packet indicator has been detected, or that the length field in an HCI packet is out of range.",
  "title": "HCI UART transport layer",
- "verified": false
+ "verified": true,
+ "verified_against": "Core 5.4 HTML (bluetooth.com)"
 }

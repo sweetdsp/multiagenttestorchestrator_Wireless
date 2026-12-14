@@ -1,10 +1,12 @@
 {
  "chunk_id": "core_v2_partB_4.4",
+ "fidelity": "verbatim",
  "keywords": "SCO eSCO retransmission window interference throughput retransmission spike",
- "provenance": "paraphrase; verify against the public spec before demo",
- "section": "Vol 2, Part B, 4.4",
+ "provenance": "Real sections are 6.5.2 (SCO) and 6.5.3 (eSCO); chunk_id kept as a stable key.",
+ "section": "Vol 2, Part B, 6.5.2 and 6.5.3",
  "spec": "Bluetooth Core Specification",
- "text": "eSCO links use a retransmission window to recover lost packets; SCO links have no retransmission. A rise in retransmissions indicates interference or arbitration denials, and reduces effective throughput.",
+ "text": "The HV packets do not include a MIC or CRC and shall not be retransmitted. The eSCO packets include a CRC and retransmission may be applied if no acknowledgment of proper reception is received within the retransmission window.",
  "title": "SCO and eSCO retransmission",
- "verified": false
+ "verified": true,
+ "verified_against": "Core 5.4 HTML (bluetooth.com)"
 }

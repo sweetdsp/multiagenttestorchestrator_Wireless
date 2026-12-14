@@ -1,10 +1,12 @@
 {
  "chunk_id": "core_v2_partB_8.6.8",
+ "fidelity": "verbatim",
  "keywords": "adaptive frequency hopping AFH channel map wifi 2.4 GHz coexistence avoid",
- "provenance": "paraphrase; verify against the public spec before demo",
- "section": "Vol 2, Part B, 8.6.8",
+ "provenance": "Vol 2 Part B 8.6.8 exists and is titled 'Channel classification and channel map selection'; the quoted AFH text is from 2.3. The earlier Wi-Fi-avoidance claims are not spec text and were removed.",
+ "section": "Vol 2, Part B, 2.3 and 8.6.8",
  "spec": "Bluetooth Core Specification",
- "text": "Adaptive Frequency Hopping (AFH): a device can mark channels as bad and hop only over the good channels, so a 2.4 GHz Wi-Fi network sharing the band can be avoided. AFH reduces but does not remove time-domain coexistence conflicts.",
- "title": "Adaptive frequency hopping",
- "verified": false
+ "text": "Adapted piconet physical channels can be used for connected devices that have adaptive frequency hopping (AFH) enabled. The adapted piconet physical channel may be based on less than the full 79 frequencies of the basic piconet physical channel.",
+ "title": "Adapted piconet physical channel (AFH)",
+ "verified": true,
+ "verified_against": "Core 5.4 HTML (bluetooth.com)"
 }

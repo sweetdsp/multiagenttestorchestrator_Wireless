@@ -1,10 +1,12 @@
 {
  "chunk_id": "a2dp_v1.3_sbc_streaming",
+ "fidelity": "unverified",
  "keywords": "A2DP SBC streaming frame pacing underrun glitch sink buffer audio",
- "provenance": "paraphrase; verify against the public spec before demo",
+ "provenance": "A2DP profile specification was not retrieved; claims unchecked.",
  "section": "Streaming",
  "spec": "Advanced Audio Distribution Profile",
  "text": "A2DP source sends SBC audio frames over an L2CAP streaming channel at the rate the sink consumes them. If frame delivery stalls longer than the sink buffer, the sink underruns and the user hears a glitch.",
  "title": "A2DP streaming and SBC frame pacing",
- "verified": false
+ "verified": false,
+ "verified_against": ""
 }

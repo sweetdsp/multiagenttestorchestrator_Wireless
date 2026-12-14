@@ -1,10 +1,12 @@
 {
  "chunk_id": "core_v1_partF_0x28",
+ "fidelity": "verbatim",
  "keywords": "0x28 instant passed connection update event counter",
- "provenance": "paraphrase; verify against the public spec before demo",
- "section": "Vol 1, Part F, 2",
+ "provenance": "",
+ "section": "Vol 1, Part F, 2.40",
  "spec": "Bluetooth Core Specification",
- "text": "Error code 0x28, Instant Passed: an LMP PDU or LL control PDU with an instant was received after that instant had already passed, for example during a connection update.",
+ "text": "Instant Passed (0x28): The Instant Passed error code indicates that an LMP PDU or LL PDU that includes an instant cannot be performed because the instant when this would have occurred has passed.",
  "title": "Error code 0x28 Instant Passed",
- "verified": false
+ "verified": true,
+ "verified_against": "Core 5.4 HTML (bluetooth.com)"
 }

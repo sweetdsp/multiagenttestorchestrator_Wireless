@@ -1,10 +1,12 @@
 {
  "chunk_id": "core_v3_partG_4.8",
+ "fidelity": "verbatim",
  "keywords": "GATT characteristic write request command notification server ATT_MTU",
- "provenance": "paraphrase; verify against the public spec before demo",
- "section": "Vol 3, Part G, 4.8",
+ "provenance": "Real sections are 4.9 (write) and 4.10 (notification); 4.8 is Characteristic Value Read. chunk_id kept as a stable key.",
+ "section": "Vol 3, Part G, 4.9 and 4.10",
  "spec": "Bluetooth Core Specification",
- "text": "A client writes a characteristic value with Write Request or Write Command; the server responds to a request. Notifications are sent by the server without a response and must respect the negotiated ATT_MTU.",
+ "text": "Write Without Response only writes the first (ATT_MTU \u2013 3) octets of a Characteristic Value. Characteristic Value Notification is used to notify a client of the value of a Characteristic Value from a server without expecting any Attribute Protocol layer acknowledgment that the notification was successfully received.",
  "title": "Characteristic value write and notification",
- "verified": false
+ "verified": true,
+ "verified_against": "Core 5.4 HTML (bluetooth.com)"
 }

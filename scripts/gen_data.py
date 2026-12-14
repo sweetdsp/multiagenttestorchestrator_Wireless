@@ -363,8 +363,7 @@ def build() -> dict[str, bytes]:
     files["data/historical_runs.sqlite"] = build_sqlite(tests, days)
     files["data/dependency_map.json"] = _dep_bytes(dep)
     for c in CHUNKS:
-        files[f"data/bt_specs_kb/{c['chunk_id']}.json"] = _j({**c, "verified": False,
-                                                              "provenance": "paraphrase; verify against the public spec before demo"})
+        files[f"data/bt_specs_kb/{c['chunk_id']}.json"] = _j(dict(c))
     files["data/jira_history.json"] = _j(make_jira_history(random.Random(config.SEED + 1)))
     for sc in scenarios:
         named = sc["pr_id"] in {"PR-101", "PR-102", "PR-103"}

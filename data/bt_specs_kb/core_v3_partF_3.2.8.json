@@ -1,10 +1,12 @@
 {
  "chunk_id": "core_v3_partF_3.2.8",
+ "fidelity": "checked_paraphrase",
  "keywords": "ATT MTU 23 exchange MTU buffer size negotiated PDU",
- "provenance": "paraphrase; verify against the public spec before demo",
- "section": "Vol 3, Part F, 3.2.8",
+ "provenance": "Default value 23 is from Vol 3 Part G Table 5.1, not Part F 3.2.8 as the earlier draft implied; last sentence condenses that table.",
+ "section": "Vol 3, Part F, 3.2.8 and Vol 3, Part G, 5.2.1",
  "spec": "Bluetooth Core Specification",
- "text": "ATT_MTU is the maximum size of any ATT PDU. The default ATT_MTU for LE is 23 octets and it can be increased by the Exchange MTU procedure. A server shall size its receive buffers for the negotiated ATT_MTU.",
+ "text": "ATT_MTU is defined as the maximum size of any packet sent between a client and a server. A higher layer specification defines the default ATT_MTU value. Both GATT Client and GATT Server implementations shall support an ATT_MTU not less than the default value. The default ATT_MTU value for LE is 23.",
  "title": "ATT_MTU",
- "verified": false
+ "verified": true,
+ "verified_against": "Core 5.4 HTML (bluetooth.com)"
 }
