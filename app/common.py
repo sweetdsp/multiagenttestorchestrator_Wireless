@@ -42,7 +42,7 @@ def sidebar_picker() -> PipelineRun:
         st.markdown("### Pull request")
         pr_id = st.selectbox("PR to analyse", choices, index=choices.index(default) if default in choices else 0)
         st.session_state["pr_id"] = pr_id
-        if st.button("Re-run pipeline", use_container_width=True):
+        if st.button("Re-run pipeline", width="stretch"):
             st.session_state.setdefault("runs", {}).pop(pr_id, None)
         st.caption(f"LLM mode: **{config.llm_mode()}** (OpenAI → Gemini → Offline). Demo data is synthetic.")
     return run_pr(pr_id)

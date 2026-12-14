@@ -48,9 +48,9 @@ for o in run.outcomes:
                 st.warning(r)
     with b:
         st.markdown("**Confidence breakdown** (0.4·retrieval + 0.4·grounding + 0.2·rule agreement)")
-        st.dataframe(pd.DataFrame([v.confidence_breakdown.model_dump()]), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame([v.confidence_breakdown.model_dump()]), hide_index=True, width="stretch")
         st.markdown("**Closest past tickets**")
-        st.dataframe(pd.DataFrame([d.model_dump() for d in v.duplicate_candidates]), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame([d.model_dump() for d in v.duplicate_candidates]), hide_index=True, width="stretch")
 
 st.markdown("---")
 st.caption("Pages: Agent Trace · Suite Diff · Jira Review · KPI Scorecard (left sidebar).")

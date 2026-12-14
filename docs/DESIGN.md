@@ -538,6 +538,9 @@ Each Core chunk was compared with the public Core Spec HTML on bluetooth.com (Vo
 ### Citation fix (eSCO)
 `core_v2_partB_4.4` now holds only the eSCO retransmission sentence (Vol 2 Part B 6.5.3). It had also held the SCO sentence "shall not be retransmitted", which the retransmission-spike clause then cited, which supports the point poorly. Gates unchanged.
 
+### Streamlit Community Cloud readiness (open item O-5)
+Added `requirements.txt` (kept equal to `pyproject.toml` dependencies by `tests/unit/test_deploy_files.py`), `.streamlit/config.toml`, `.streamlit/secrets.toml.example` and a git-ignore rule for real secrets. The app was run from a clean virtual environment built only from `requirements.txt`. `use_container_width=True` (removed by Streamlit after 2025-12-31) became `width="stretch"`, and the Streamlit floor is now 1.68, the version it was tested with. The deploy itself needs the owner's Streamlit account; steps are in USER_GUIDE section 13. A public app stays Offline.
+
 **Not done in this build (needs you):** one real filing to your WCONN project. See Section 12.
 
 ## 12. Open items for the owner
@@ -548,4 +551,4 @@ Each Core chunk was compared with the public Core Spec HTML on bluetooth.com (Vo
 | O-2 | Live LLM models | The sandbox `OPENAI_API_KEY` returned 401 (expired); no Gemini key was present. No model default is baked in | New key, `python -m scripts.list_models`, set `OPENAI_MODEL` / `GEMINI_MODEL`, then `make eval-live` (informational) |
 | O-3 | Live Jira filing | Needs your Atlassian site and token | Follow the README steps and file PR-101 once |
 | O-4 | Live-mode prompts | The Live prompts and schemas are tested only with mocked clients (no key worked in the sandbox) | Run `make eval-live` with working keys and review the traces |
-| O-5 | Streamlit hosting | Optional shareable URL | Streamlit Community Cloud from the GitHub repo |
+| O-5 | Streamlit hosting | Optional shareable URL | Follow USER_GUIDE section 13 (repo is ready; needs your Streamlit login) |
