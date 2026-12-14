@@ -1,0 +1,383 @@
+# Wireless QA Intelligence Platform — Design v3
+
+Dec 14, 2026 · @SATHISH PANDIAN DHANASEKARA PANDIAN
+
+## What changed from v2
+
+v3 fixes the naming and numeric inconsistencies in v2, corrects the PR-101 spec reasoning, and adds a session-by-session Claude Code build plan for a cloud GitHub workflow.
+
+| Area | v2 | v3 |
+| --- | --- | --- |
+| Contract names | I4 and I6 had two names each | One canonical name per contract (Section 3) |
+| Tool layer | "1 layer" vs "2 services" | 2 deterministic services: WirelessSimRunner, LogParsers |
+| Live LLM | OpenAI or Gemini | OpenAI primary, Gemini free tier fallback, Offline last |
+| Offline claim | "Runs identically in both modes" | Eval gates measured in Offline mode; Live mode must pass the same contracts and guardrails |
+| Confidence | Undefined, effectively LLM self-report | Computed from retrieval, grounding and rule agreement |
+| PR-101 RCA | Cited a formula the config did not violate | Reasoning based on LSTO at the 100 ms spec minimum plus missed connection events |
+| Duplicate thresholds | Only the 0.65–0.85 ambiguous band | Full mapping for every similarity range |
+| Compliance floor | Value not given | Floor = 0.65 (always Critical tier) |
+| Eval set | 30 cases | 60 cases, targets stated as counts |
+| Cycle-time band | 70–85% (PR-103 at 88% broke it) | 75–90% |
+| Jira | Mock only | Mock by default, optional push to a Jira Cloud Free demo site |
+| Build tooling | Antigravity, c:\\Antigravity | Claude Code on the web, GitHub repo, CLAUDE.md, PROGRESS.md |
+
+## 1. Executive overview
+
+The Wireless QA Intelligence Platform is an interview-ready showcase of AI-driven semiconductor QA that uses only public specs and synthetic data. It chains four capabilities behind one dashboard: code-change-driven regression selection, simulated wireless test execution, RAG-assisted root-cause analysis, and gated Jira defect triage.
+
+**Architectural stance**
+
+- **Orchestrated, not a swarm.** A deterministic PipelineOrchestrator runs 4 specialized agents and 2 deterministic tool services in a fixed order. Every handoff is a typed Pydantic contract.
+- **Deterministic first, LLM second.** Regex and state-machine parsers extract HCI status codes, timings and assert lines before any LLM sees the data. Parsed facts are immutable downstream.
+- **Zero hardware, zero IP risk.** Public Bluetooth Core Spec rules, synthetic C/header PR diffs and synthetic HCI/PTA logs. Runs on a laptop or in a cloud sandbox.
+
+**Three-tier LLM router**
+
+1. **OpenAI** (primary): PR risk review, RCA synthesis, Jira drafting.
+2. **Gemini free tier** (fallback): used when OpenAI errors, times out or is rate-limited. The free tier has tight per-minute limits, so it is a fallback, not a primary.
+3. **Offline deterministic** (always available): BM25 retrieval and rule templates. No key or network needed.
+
+Every evaluation gate is measured in Offline mode, so results repeat exactly. Live modes must emit the same contracts and pass the same guardrails; their text will vary run to run. The demo never breaks, because any failure drops to the next tier.
+
+## 2. Agent roster
+
+The platform has 1 deterministic orchestrator, 4 LLM-assisted agents and 2 deterministic tool services. Data crosses every boundary as a typed contract (I1–I6).
+
+&#91;embedded content: Agent roster and handoffs · I1–I6\]
+
+Read it left to right along the top row, then right to left along the bottom: facts are fixed by code before any agent reasons, and nothing reaches Jira without the verifier.
+
+| Component | Type | Responsibilities | Module |
+| --- | --- | --- | --- |
+| PipelineOrchestrator | Deterministic coordinator | Runs stages in fixed order, validates each contract, records timing, tokens and router tier, falls back on errors | `src/orchestrator.py` |
+| DiffRiskAgent | Agent 1 (rules + LLM) | Parses C/H diffs, maps symbols to BT/Coex/RF subsystems, scores R(t), applies compliance floor, writes per-test rationale | `src/agents/diff_risk.py` |
+| WirelessSimRunner | Deterministic tool | Runs selected tests on a simulated testbed, injects HCI/PTA/assert faults, writes raw logs | `src/tools/sim_runner.py` |
+| LogParsers | Deterministic tool | Regex/state-machine parsing of 3 log formats into frozen FailureFacts | `src/tools/log_parsers.py` |
+| LogTriageRCAAgent | Agent 2 (RAG) | Retrieves spec clauses and similar Jiras, classifies NEW / DUPLICATE / AMBIGUOUS, writes cited RCA | `src/agents/triage_rca.py` |
+| JiraCopilotAgent | Agent 3 (author) | Turns I4 + I3 into a structured ticket with repro steps, evidence and duplicate links | `src/agents/jira_copilot.py` |
+| GuardrailVerifierAgent | Agent 4 (verifier) | Audits every claim against I3 and KB text, applies the confidence gate, runs the eval suite | `src/agents/verifier.py` |
+
+## 3. Interfaces and typed contracts
+
+Every handoff is one of six Pydantic models in `src/schemas.py`; no stage runs until its input validates. The class names below are canonical and must be used everywhere: code, UI labels, tests and docs.
+
+| ID | Class name | Producer → Consumer | Required fields | Failure policy |
+| --- | --- | --- | --- | --- |
+| I1 | `PRDiffPayload` | Dashboard / CLI → DiffRiskAgent | `pr_id`, `changed_files[]`, `diff_hunks[]`, `author_notes` | Empty or unparsable diff halts with a validation error |
+| I2 | `SelectedTestPlan` | DiffRiskAgent → WirelessSimRunner | `selected_test_ids[]`, `deferred_test_ids[]`, `skipped_count`, `scores{test_id: risk_score}`, `rationale{test_id: str}`, `est_box_hours_full`, `est_box_hours_selected`, `llm_mode_used` | LLM failure: static + history scores still emit a valid plan |
+| I3 | `FailureFacts` | LogParsers → LogTriageRCAAgent | `test_id`, `subsystem`, `hci_status_code`, `hci_status_name`, `conn_interval_ms`, `peripheral_latency`, `supervision_timeout_ms`, `rssi_dbm`, `pta_denials_per_s`, `assert_location` (nullable), `raw_log_path`, `log_line_refs[]` | Frozen model (`frozen=True`); downstream cannot mutate it |
+| I4 | `RCATriageAssessment` | LogTriageRCAAgent → JiraCopilotAgent | `classification` (NEW\_DEFECT, DUPLICATE, AMBIGUOUS), `root_cause_hypothesis`, `spec_citations[]` (chunk\_id + quoted text), `duplicate_candidates[]` (jira\_id, similarity, status), `confidence`, `confidence_breakdown` | Retrieval failure: classification = AMBIGUOUS, confidence = 0 |
+| I5 | `DraftJiraTicket` | JiraCopilotAgent → GuardrailVerifierAgent | `summary`, `priority`, `severity`, `component`, `repro_steps[]`, `evidence_block`, `linked_issue_id` (nullable), `claims[]` | Never sent to Jira without passing I6 |
+| I6 | `VerifiedTriageResult` | GuardrailVerifierAgent → Dashboard / Jira adapter | `gate_status` (READY\_FOR\_FILING, NEEDS\_ENGINEER\_TRIAGE), `citation_check_passed`, `violation_reasons[]`, `approved_ticket` (nullable), `audit_trail[]` | Any violation forces NEEDS\_ENGINEER\_TRIAGE |
+
+**Example handoff for PR-101 (I3 → I4 → I6)**
+
+```json
+// I3 FailureFacts — emitted by LogParsers, frozen
+{
+  "test_id": "TC_BLE_CONN_0412",
+  "subsystem": "BLE_ACL_LINK",
+  "hci_status_code": "0x08",
+  "hci_status_name": "Connection Timeout",
+  "conn_interval_ms": 7.5,
+  "peripheral_latency": 0,
+  "supervision_timeout_ms": 100,
+  "rssi_dbm": -84,
+  "pta_denials_per_s": 19,
+  "assert_location": null,
+  "raw_log_path": "runs/PR-101/TC_BLE_CONN_0412/hci.log",
+  "log_line_refs": [412, 418, 431]
+}
+
+// I6 VerifiedTriageResult (includes the I4 and I5 content it audited)
+{
+  "classification": "NEW_DEFECT",
+  "confidence": 0.87,
+  "confidence_breakdown": {"retrieval": 0.82, "grounding": 1.0, "rule_agreement": 0.80},
+  "spec_citations": [{
+    "chunk_id": "core_v4_partE_7.8.12",
+    "text": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2"
+  }],
+  "root_cause_hypothesis": "PR-101 sets LSTO to the 100 ms spec minimum. At 7.5 ms interval this tolerates only ~13 consecutive missed connection events. With RSSI at -84 dBm and 19 PTA denials/s, consecutive misses exceed that budget and the link drops with 0x08.",
+  "duplicate_candidates": [{"jira_id": "WCONN-418", "similarity": 0.42, "status": "Closed - Different Root Cause"}],
+  "citation_check_passed": true,
+  "gate_status": "READY_FOR_FILING",
+  "approved_ticket": {
+    "summary": "[BLE/ACL] 0x08 Connection Timeout: LSTO at 100 ms minimum fails under -84 dBm RSSI and PTA denial spike",
+    "priority": "P1-High",
+    "component": "FW-BLE-Controller"
+  }
+}
+```
+
+The spec text in the example must be re-checked against the actual Core Spec PDF when the knowledge base is built; the KB stores the exact clause text and its section number.
+
+**Guardrail rules (GuardrailVerifierAgent)**
+
+The gate is forced to NEEDS\_ENGINEER\_TRIAGE when any of these hold:
+
+1. A claim in I5 cites an error code, number or value that is not in I3.
+2. A spec citation's text does not appear verbatim in a retrieved KB chunk.
+3. `confidence` < 0.80.
+4. Classification is AMBIGUOUS (top duplicate similarity between 0.65 and 0.85).
+
+Each failure adds one plain-English line to `violation_reasons[]`, which the UI shows as is.
+
+**Confidence formula (identical in Live and Offline modes)**
+
+```latex
+\text{confidence} = 0.4 \cdot \text{retrieval} + 0.4 \cdot \text{grounding} + 0.2 \cdot \text{rule\_agreement}
+```
+
+- retrieval: top BM25/embedding score of the cited spec chunk, normalized 0–1.
+- grounding: share of I5 `claims[]` that the verifier can trace to I3 or a KB chunk.
+- rule\_agreement: 1.0 if the rule-based classifier agrees with the agent's classification, 0.5 if not.
+
+The LLM never sets confidence itself.
+
+## 4. Working model
+
+### 4.1 Risk scoring of the 1,200-test catalog
+
+DiffRiskAgent scores every catalog test with a transparent composite R(t) between 0 and 1, then applies an optional LLM adjustment.
+
+```latex
+R(t) = 0.45 \cdot D(t) + 0.25 \cdot H(t) + 0.15 \cdot E(t) + 0.15 \cdot C(t)
+```
+
+| Term | Name | Definition |
+| --- | --- | --- |
+| D(t) | DependencyMatch | 1.0 if the test covers a changed function; 0.6 if it covers the changed file only; 0.3 if same subsystem only; else 0. From `data/dependency_map.json` (symbol → subsystem → tests). |
+| H(t) | HistoricalFailRate | Failures in last 30 runs ÷ 30, from `historical_runs.sqlite`. |
+| E(t) | RecencyBoost | 1.0 if the test failed in the last 7 days, 0.5 if in the last 30 days, else 0. |
+| C(t) | SubsystemCriticality | Fixed weight per subsystem: Coex/PTA 1.0, BLE link layer 0.9, GATT 0.7, others 0.5. |
+
+**LLM adjustment.** In Live mode the LLM reviews the diff hunks and may raise or lower R(t) by at most 0.10 per test, with a one-line reason. Offline mode skips this step.
+
+**Tiers**
+
+- Critical, R(t) ≥ 0.65: run on the PR.
+- Medium, 0.35 ≤ R(t) < 0.65: defer to the nightly gate.
+- Low, R(t) < 0.35: skip, with the rationale logged.
+
+**Compliance floor.** Tests tagged `mandatory_oem_compliance` or linked to an escaped field defect get R(t) = max(R(t), 0.65), so they always run.
+
+### 4.2 Duplicate classification thresholds
+
+| Top similarity to a past Jira | Classification |
+| --- | --- |
+| ≥ 0.85 | DUPLICATE (link to that Jira) |
+| 0.65 to < 0.85 | AMBIGUOUS (gate forces engineer triage) |
+| < 0.65 | NEW\_DEFECT |
+
+### 4.3 Demo scenarios
+
+| Scenario | Simulated PR diff | DiffRiskAgent output (I2) | End-to-end outcome |
+| --- | --- | --- | --- |
+| PR-101: BLE supervision timeout tweak | `hci_acl.c` sets LSTO to 100 ms | 168 / 1,200 tests (14%), 86% box time saved | Injects 0x08 under -84 dBm and PTA denials; RCA cites LSTO minimum; READY\_FOR\_FILING |
+| PR-102: BT/Wi-Fi PTA priority change | `pta_arbiter.c` Wi-Fi TX grant window | 214 / 1,200 (18%), 82% saved | A2DP glitch + 19 PTA denials/s; matches WCONN-312 at 0.91; DUPLICATE |
+| PR-103: GATT MTU buffer refactor | `ble_gatt_server.c` ATT MTU allocation | 142 / 1,200 (12%), 88% saved | Null-deref assert on 512-byte write; P1 draft; top match 0.74, AMBIGUOUS; NEEDS\_ENGINEER\_TRIAGE |
+
+### 4.4 Synthetic telemetry parsed into I3
+
+- **HCI / btsnoop-style text logs:** command and event sequences such as HCI\_LE\_Create\_Connection, Disconnection Complete with 0x08 (Connection Timeout), and 0x3E (Connection Failed to be Established).
+- **BT/Wi-Fi coexistence streams:** PTA request/grant lines, 2.4 GHz duty cycle, SCO/ACL retransmission spikes, throughput drops.
+- **Firmware crash dumps:** program counter, task name, assert file and line, heap watermark.
+
+All three formats are plain text with a documented grammar in `data/log_formats.md`, so parsers are tested against exact expected values.
+
+## 5. Golden evaluation harness
+
+The harness runs 60 labelled synthetic cases in Offline mode and reports pass/fail per gate; `pytest tests/eval` fails the build if any gate misses. Targets are counts, so one case cannot hide behind a percentage.
+
+| Dimension | Cases | Metric | Target gate | How it is checked |
+| --- | --- | --- | --- | --- |
+| Test selection recall | 20 PR + injected-fault pairs | Selected subset contains the test that catches the fault | ≥ 19 / 20 | Replay each PR vs the full 1,200-test baseline |
+| Cycle-time savings | Same 20 pairs | Selected box hours vs full suite | Median 75–90% saved | Compare `est_box_hours_selected` to `est_box_hours_full` |
+| Fact extraction | 15 synthetic logs (5 per format) | Exact match on status code, subsystem, assert file:line, timings | 15 / 15 | Parser unit tests against labelled expected JSON |
+| Duplicate triage | 20 labelled failures (8 DUPLICATE, 8 NEW, 4 AMBIGUOUS) | Correct class | ≥ 17 / 20 and no DUPLICATE labelled NEW | Compare to labels |
+| Citation grounding | 5 adversarial drafts with planted fake codes or clauses, plus every draft above | Fabrications caught | 5 / 5 caught; 0 ungrounded claims in READY\_FOR\_FILING | Claim-to-I3/KB audit |
+
+The 5 adversarial drafts prove the verifier works: each contains one invented error code or misquoted spec clause, and each must end as NEEDS\_ENGINEER\_TRIAGE with the right violation reason.
+
+A separate, optional `make eval-live` runs the same cases through OpenAI/Gemini and reports the same table. It is informational only and never gates the build.
+
+## 6. Tech stack, LLM router and Jira
+
+### 6.1 Stack (decided)
+
+| Layer | Choice |
+| --- | --- |
+| Language | Python 3.11+ |
+| Contracts | Pydantic v2 |
+| UI | Streamlit multi-page app, Plotly charts |
+| Storage | SQLite (history), JSON files (catalog, Jira index, eval set) |
+| Retrieval | `rank_bm25` offline; optional OpenAI embeddings in Live mode |
+| LLM SDKs | `openai`, `google-genai` |
+| Jira | `requests` against Jira Cloud REST API v3 |
+| Tests | `pytest`, `pytest-cov`; `ruff` for lint |
+| Packaging | `pyproject.toml`, `Makefile` targets: `test`, `eval`, `eval-live`, `demo` |
+
+### 6.2 DualModeLLMRouter (three tiers)
+
+One class, `src/llm_router.py`, exposes `complete(task, prompt, schema)` and returns a validated Pydantic object plus the tier used.
+
+1. **OpenAI** if `OPENAI_API_KEY` is set and `LLM_MODE` is not `offline`. Model name comes from config (`OPENAI_MODEL`), never hard-coded.
+2. **Gemini** if OpenAI errors, times out (15 s) or returns output that fails schema validation, and `GEMINI_API_KEY` is set. Model from `GEMINI_MODEL`. Back off on rate-limit errors; the free tier has low per-minute limits.
+3. **Offline** rule templates and BM25 otherwise.
+
+Every call records tier, latency, token count and fallback reason, shown in the dashboard's Agent Trace Inspector. `LLM_MODE=offline` forces tier 3 for tests and evals.
+
+### 6.3 Jira integration
+
+Jira Cloud's Free plan costs nothing for up to 10 users and includes REST API access, so a real demo project is feasible.
+
+- **Default: mock adapter.** `MockJiraAdapter` writes approved tickets to `runs/jira_outbox/*.json` and shows them in the UI. Used by all tests.
+- **Optional: live adapter.** `JiraCloudAdapter` posts to `POST /rest/api/3/issue` using your Atlassian email plus an API token. It runs only when `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN` and `JIRA_PROJECT_KEY` are set and the user clicks **File to Jira** on a READY\_FOR\_FILING ticket. Nothing is ever filed automatically.
+- **Setup you do once:** create a free Atlassian site, add a project with key `WCONN`, create an API token in your Atlassian account settings. The project needs a Priority field on its create screen.
+
+### 6.4 Secrets
+
+Keys live only in environment variables: a local `.env` (git-ignored, with a committed `.env.example`) or the Claude Code cloud environment's settings. No key is ever written to code, logs or test fixtures.
+
+## 7. Repository layout
+
+One private GitHub repo, `multiagenttestorchestrator_Wireless`, with Unix-style paths so it builds the same in the Claude Code cloud sandbox and on your laptop.
+
+```
+multiagenttestorchestrator_Wireless/
+├── CLAUDE.md                 # rules Claude Code reads every session
+├── PROGRESS.md               # phase checklist + handoff notes
+├── docs/DESIGN.md            # this document, exported to Markdown
+├── README.md
+├── pyproject.toml
+├── Makefile
+├── .env.example
+├── data/
+│   ├── test_catalog.json         # 1,200 tests (generated, seeded)
+│   ├── dependency_map.json       # symbol -> subsystem -> tests
+│   ├── historical_runs.sqlite    # generated by scripts/seed_history.py
+│   ├── bt_specs_kb/              # public spec chunks, one JSON per clause
+│   ├── jira_history.json         # synthetic past Jiras (WCONN-*)
+│   ├── log_formats.md            # grammar for the 3 synthetic log formats
+│   └── golden_eval_set.json      # 60 labelled cases
+├── sample_prs/                   # PR-101, PR-102, PR-103 (.diff + meta.json)
+├── scripts/                      # data generators (deterministic, seeded)
+├── src/
+│   ├── schemas.py                # I1-I6 Pydantic models
+│   ├── config.py                 # env vars, thresholds, weights
+│   ├── llm_router.py             # OpenAI -> Gemini -> Offline
+│   ├── orchestrator.py           # PipelineOrchestrator FSM
+│   ├── retrieval.py              # BM25 over KB + Jira index
+│   ├── agents/
+│   │   ├── diff_risk.py
+│   │   ├── triage_rca.py
+│   │   ├── jira_copilot.py
+│   │   └── verifier.py
+│   ├── tools/
+│   │   ├── sim_runner.py
+│   │   └── log_parsers.py
+│   └── integrations/
+│       └── jira_adapter.py       # Mock + JiraCloud adapters
+├── app/                          # Streamlit pages
+└── tests/
+    ├── unit/
+    └── eval/
+```
+
+All generated data uses fixed random seeds, so regenerating it gives identical files and identical eval results.
+
+## 8. Claude Code build plan
+
+The build runs as 11 small sessions in Claude Code on the web against the GitHub repo. Each session does one phase, ends with passing tests, updates PROGRESS.md and opens a pull request you merge. If a session stops mid-way, the next one reads PROGRESS.md and resumes, so no work is lost the way it was in Antigravity.
+
+### 8.1 One-time setup (you)
+
+1. Create the empty private repo `github.com/sweetdsp/multiagenttestorchestrator_Wireless`.
+2. Connect it in Claude Code on the web and create a cloud environment for it.
+3. In the environment settings, add `OPENAI_API_KEY` and `GEMINI_API_KEY` (optional during build; all tests run offline). Allow outbound network to `api.openai.com`, `generativelanguage.googleapis.com` and your `*.atlassian.net` site only if you want live calls from the sandbox.
+4. Add this document to the repo as `docs/DESIGN.md` (export this doc as Markdown).
+5. Run the demo itself on your laptop: `git clone`, `pip install -e .`, `make demo`. Streamlit Community Cloud can also host it free from the GitHub repo if you want a shareable URL.
+
+### 8.2 CLAUDE.md (committed in Phase 0)
+
+```markdown
+# Wireless QA Intelligence Platform — rules for Claude Code
+
+Design source of truth: docs/DESIGN.md. If code and design disagree, stop and ask.
+
+## Every session
+1. Read PROGRESS.md first. Work only on the phase marked NEXT.
+2. Finish with: `make test` green, PROGRESS.md updated (done items, notes, next step), one PR.
+3. Keep the session small. If the phase is too big, finish a coherent part, record exactly where you stopped in PROGRESS.md, and open the PR.
+
+## Hard rules
+- Contract class names are exactly: PRDiffPayload, SelectedTestPlan, FailureFacts, RCATriageAssessment, DraftJiraTicket, VerifiedTriageResult.
+- FailureFacts is frozen. No agent or LLM output may change its values.
+- Tests and evals run with LLM_MODE=offline. Never call a real API in tests.
+- Never commit secrets. Read keys only from environment variables.
+- Thresholds and weights live in src/config.py, not inline.
+- All generated data uses fixed seeds.
+- Jira live filing happens only through an explicit UI click.
+```
+
+### 8.3 Phases
+
+| Phase | Scope | Acceptance test |
+| --- | --- | --- |
+| 0 | Repo skeleton: pyproject, Makefile, CLAUDE.md, PROGRESS.md, .env.example, empty packages, CI workflow running `make test` | `make test` passes (0 tests OK); GitHub Actions green |
+| 1 | `schemas.py` (I1–I6) and `config.py` | Unit tests: valid and invalid payloads per contract; FailureFacts mutation raises |
+| 2 | Data generators: 1,200-test catalog, dependency map, history SQLite, 3 sample PRs, Jira history, spec KB chunks | Re-running generators produces byte-identical files; counts match the design |
+| 3 | DiffRiskAgent (offline path) | PR-101/102/103 select 168/214/142 tests; compliance tests always selected |
+| 4 | WirelessSimRunner + LogParsers, 3 log formats | 15 / 15 parser cases exact match |
+| 5 | `retrieval.py` (BM25) and DualModeLLMRouter | Router falls back correctly with mocked OpenAI and Gemini failures; offline is default in tests |
+| 6 | LogTriageRCAAgent + JiraCopilotAgent | PR-101 NEW\_DEFECT, PR-102 DUPLICATE of WCONN-312, PR-103 AMBIGUOUS |
+| 7 | GuardrailVerifierAgent + PipelineOrchestrator | Full PR-101 run end to end; 5 / 5 adversarial drafts blocked |
+| 8 | 60-case golden set + eval harness + report | `make eval` meets every Section 5 gate |
+| 9 | Streamlit dashboard: run PR, agent trace, suite diff, Jira review, KPI scorecard | App starts with `make demo`; smoke test loads every page |
+| 10 | Jira Cloud adapter + 5-minute demo script in README | Mocked HTTP test for the adapter; one manual filing to your WCONN project |
+
+### 8.4 Prompt to start each session
+
+Paste this into Claude Code, changing only the phase number:
+
+```
+Read CLAUDE.md, PROGRESS.md and docs/DESIGN.md (Sections 3–8).
+Implement Phase N exactly as described in Section 8.3.
+Write the tests first, then the code. Run `make test` until green.
+Update PROGRESS.md and open a PR titled "Phase N: <scope>".
+If anything in the design is ambiguous, list the question in PROGRESS.md under
+"Open questions" and choose the simplest option that keeps the contracts intact.
+```
+
+### 8.5 5-minute interview walkthrough
+
+1. Trigger PR-102 and show DiffRiskAgent cutting 1,200 tests to 214, with per-test reasons.
+2. Run WirelessSimRunner and open the frozen FailureFacts (I3).
+3. Watch LogTriageRCAAgent match WCONN-312 at 0.91 and mark DUPLICATE.
+4. Switch to PR-103 and show the verifier routing an AMBIGUOUS match to engineer triage, with its reason.
+5. Show the 60-case scorecard and the router trace (OpenAI, Gemini or Offline per call).
+6. File PR-101's approved ticket to the live Jira demo project.
+
+## 9. Sign-off checklist
+
+- [ ] Agent roster, names and the 2-service tool layer are how I would explain them in an interview
+- [ ] Contracts I1–I6 and their canonical class names are final
+- [ ] Risk weights, tiers, compliance floor 0.65 and duplicate thresholds are acceptable
+- [ ] PR-101 reasoning (LSTO at 100 ms minimum) reads right to a BT expert
+- [ ] 60-case eval set and count-based targets are acceptable
+- [ ] LLM order OpenAI → Gemini → Offline confirmed
+- [ ] Jira: free Atlassian site with project key WCONN will be created
+- [ ] GitHub repo created and connected to Claude Code on the web
+
+**Decisions**
+
+- **Repo:** private, `github.com/sweetdsp/multiagenttestorchestrator_Wireless`.
+- **OpenAI model:** the best current general model, run in a token-optimised way. The model name lives only in `OPENAI_MODEL`; Phase 5 checks OpenAI's current model list and sets the default then, so the doc never goes stale.
+- **Token budget rules** (enforced in `llm_router.py`):
+  - Agents receive FailureFacts and retrieved chunks only, never raw logs or full diffs.
+  - Structured outputs (JSON schema), so no tokens go on free-text parsing or retries.
+  - Hard `max_tokens` per task: risk review 300, RCA 600, Jira draft 500.
+  - Stable system prompts placed first so OpenAI prompt caching applies.
+  - Responses cached on disk by input hash, so demo replays cost nothing.
+  - Per-run token and cost totals shown in the dashboard.
