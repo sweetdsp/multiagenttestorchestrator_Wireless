@@ -529,6 +529,9 @@ Each Core chunk was compared with the public Core Spec HTML on bluetooth.com (Vo
 
 `chunk_id` values were not renamed (tests, goldens and citations key on them); `section` is the authoritative location. Retrieval now cites the range sentence of 7.8.12 for the PR-101 RCA, which matches the "100 ms spec minimum" clause better. Gates are unchanged: selection 19/20, fact extraction 15/15, duplicate triage 19/20, citation grounding 5/5.
 
+### Documentation added
+`docs/USER_GUIDE.md` (usage) and `docs/ARCHITECTURE.md` (Mermaid flow, component, sequence, triage-gate, router and build diagrams), linked from the README. No behaviour changed.
+
 **Not done in this build (needs you):** one real filing to your WCONN project. See Section 12.
 
 ## 12. Open items for the owner
