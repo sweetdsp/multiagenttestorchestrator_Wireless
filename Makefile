@@ -1,4 +1,4 @@
-.PHONY: install data data-check test eval eval-live lint demo ci clean-runs
+.PHONY: install data data-check test eval eval-live lint demo ci clean-runs web web-check
 
 export LLM_MODE ?= offline
 PY ?= python
@@ -33,7 +33,14 @@ lint:
 demo:
 	$(PY) -m streamlit run app/Home.py
 
-ci: lint test data-check eval
+# Static Vercel dashboard data (web/data.json) from the offline pipeline; deterministic.
+web:
+	$(PY) -m scripts.build_static
+
+web-check:
+	$(PY) -m scripts.build_static --check
+
+ci: lint test data-check web-check eval
 
 clean-runs:
 	rm -rf runs

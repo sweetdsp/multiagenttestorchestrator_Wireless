@@ -532,6 +532,12 @@ Each Core chunk was compared with the public Core Spec HTML on bluetooth.com (Vo
 ### Documentation added
 `docs/USER_GUIDE.md` (usage) and `docs/ARCHITECTURE.md` (Mermaid flow, component, sequence, triage-gate, router and build diagrams), linked from the README. No behaviour changed.
 
+### Static Vercel dashboard
+`scripts/build_static.py` runs every sample and evaluation PR through the offline pipeline and writes `web/data.json` (deterministic; temp paths are rewritten to `runs/`). `web/index.html` renders the same five pages from it, and `web/vercel.json` declares a static site. `make web-check` (in `make ci`) fails if the committed snapshot is stale. Streamlit stays the full app (live LLM, real Jira filing); the static site's Jira button is a mock. Deploy with Vercel Root Directory set to `web`; a root-level deploy fails because `pyproject.toml` triggers Python detection.
+
+### Citation fix (eSCO)
+`core_v2_partB_4.4` now holds only the eSCO retransmission sentence (Vol 2 Part B 6.5.3). It had also held the SCO sentence "shall not be retransmitted", which the retransmission-spike clause then cited, which supports the point poorly. Gates unchanged.
+
 **Not done in this build (needs you):** one real filing to your WCONN project. See Section 12.
 
 ## 12. Open items for the owner

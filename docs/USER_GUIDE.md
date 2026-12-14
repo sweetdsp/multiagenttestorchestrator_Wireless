@@ -37,9 +37,10 @@ pip install -e ".[dev]"
 | `make test` | Runs the unit tests (offline) |
 | `make eval` | Runs the 60-case golden gates and writes `runs/eval_report.md` |
 | `make lint` | Runs `ruff` |
+| `make web` / `make web-check` | Regenerates / checks the static dashboard data in `web/data.json` |
 | `make data` | Regenerates every data file deterministically (fixed seeds) |
 | `make data-check` | Fails if regenerating would change a committed file |
-| `make ci` | lint, test, data-check, eval (what GitHub Actions runs) |
+| `make ci` | lint, test, data-check, web-check, eval (what GitHub Actions runs) |
 | `make eval-live` | Informational run through real LLMs; needs keys; never gates anything |
 
 ## 4. Use the dashboard
@@ -145,3 +146,24 @@ Live filing never happens from tests or from a pipeline run, only from that clic
 | Dashboard shows no PRs | Run it from the repo root (`make demo`) so relative paths resolve |
 | Live mode returns 401 | The API key is invalid or expired; the router then falls back to Offline |
 | `make eval` fails a gate | Read `runs/eval_report.md`; the two designed misses (PR-E17, TRI-DUP-8) are expected and within the gate limits |
+
+## 12. Deploy the dashboard to Vercel (static version)
+
+Vercel cannot run Streamlit (it needs a long-running server with websockets), so the repo ships a static copy of the dashboard in `web/`: plain HTML and JavaScript that reads `web/data.json`, a snapshot of the Offline pipeline for all 20 PRs. It has the same five pages. **File to Jira** there is a mock; real filing and live LLM tiers need the Streamlit app.
+
+Deploy steps in your Vercel account:
+
+1. Import the GitHub repo as a new project.
+2. Set **Root Directory** to `web`. This matters: the repo root has a `pyproject.toml`, which makes Vercel try to build a Python app and fail with `PYTHON_ENTRYPOINT_NOT_FOUND`.
+3. Leave the framework preset as "Other" with no build or install command (`web/vercel.json` already says this). Deploy.
+
+Preview locally with `cd web && python -m http.server 8000`.
+
+If you change the pipeline, data or spec text, regenerate the snapshot and commit it:
+
+```bash
+make web        # rewrites web/data.json
+make web-check  # fails if the committed snapshot is stale (part of make ci)
+```
+
+For the full interactive app (live LLM, real Jira), host Streamlit on Streamlit Community Cloud, Render or Fly instead.

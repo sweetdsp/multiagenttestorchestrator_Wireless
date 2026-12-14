@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireless QA Intelligence Platform</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mute:#5d6877;--line:#dfe3e8;--ok:#1a7f4b;--warn:#b25e00;--bad:#b3261e;--accent:#2457c5}
+@media (prefers-color-scheme:dark){:root{--bg:#10151c;--card:#171e28;--ink:#e6eaf0;--mute:#9aa6b6;--line:#2a3442;--ok:#5fd394;--warn:#f0a95a;--bad:#ff8a80;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:20px 28px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{margin:0 0 4px;font-size:21px}header p{margin:0;color:var(--mute);font-size:13px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 28px}
+select,button{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent);cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+nav{display:flex;gap:4px;padding:0 28px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;cursor:pointer;color:var(--mute)}
+nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+main{padding:20px 28px;max-width:1150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:14px}
+.grid .card{margin:0}.k{font-size:12px;color:var(--mute)}.v{font-size:24px;font-weight:650}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mute{color:var(--mute)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;overflow:auto;font-size:12.5px;white-space:pre-wrap}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+h2{font-size:17px;margin:4px 0 10px}h3{font-size:14px;margin:14px 0 6px}
+.note{font-size:12.5px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Wireless QA Intelligence Platform</h1>
+  <p>Code-change-driven regression selection → simulated execution → RAG root-cause analysis → gated Jira triage. Synthetic data only. Static snapshot of the offline pipeline run.</p>
+</header>
+<div class="bar"><label for="pr">PR to analyse</label><select id="pr"></select><span id="prTitle" class="mute"></span></div>
+<nav id="tabs"></nav>
+<main id="view">Loading…</main>
+<script>
+"use strict";
+const TABS=["Home","Agent Trace","Suite Diff","Jira Review","KPI Scorecard"];
+let D=null,pr=null,tab="Home";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const gateCls=g=>g==="READY_FOR_FILING"?"ok":"warn";
+const pct=x=>x.toFixed(1)+"%";
+
+function home(p){
+  let h="";
+  if(p.halted)h+=`<div class="card warn">${esc(p.halted)}</div>`;
+  if(p.plan){const q=p.plan;
+    h+=`<div class="grid">
+      <div class="card"><div class="k">Tests selected (Critical)</div><div class="v">${q.selected} / ${q.total}</div></div>
+      <div class="card"><div class="k">Deferred to nightly</div><div class="v">${q.deferred}</div></div>
+      <div class="card"><div class="k">Box time saved</div><div class="v">${pct(q.saved_pct)}</div><div class="note">${q.box_hours_selected} h vs ${q.box_hours_full} h full suite</div></div>
+      <div class="card"><div class="k">Failures observed</div><div class="v">${p.failing.length}</div></div></div>`;}
+  if(p.fault_caught===false)h+=`<div class="card bad">The injected fault was NOT caught by the selected tests (selection miss). The nightly full run would find it.</div>`;
+  h+=`<div class="card"><h3>Change</h3><div>Files: <code>${esc(p.files.join(", "))}</code></div><div class="note">Author notes: ${esc(p.author_notes)}</div></div>`;
+  p.outcomes.forEach(o=>{
+    const b=o.confidence_breakdown;
+    h+=`<div class="card"><h2>${esc(o.facts.test_id)} <span class="pill ${gateCls(o.gate_status)}">${esc(o.gate_status)}</span> <span class="pill mute">${esc(o.classification)}</span></h2>
+      <div>Confidence <b>${o.confidence.toFixed(4)}</b> <span class="note">= 0.4 × retrieval ${b.retrieval} + 0.4 × grounding ${b.grounding} + 0.2 × rule agreement ${b.rule_agreement}</span></div>
+      <h3>Root cause hypothesis</h3><div>${esc(o.root_cause)}</div>
+      <h3>Closest past tickets</h3><table><tr><th>Ticket</th><th>Similarity</th><th>Status</th></tr>${o.duplicates.map(d=>`<tr><td>${esc(d.jira_id)}</td><td>${d.similarity.toFixed(2)}</td><td>${esc(d.status)}</td></tr>`).join("")}</table>
+      <div class="note">DUPLICATE ≥ 0.85 · AMBIGUOUS 0.65 to under 0.85 · NEW_DEFECT under 0.65. The class is always rule-based.</div>
+      <h3>Spec citations (verbatim from the spec knowledge base)</h3>${o.citations.map(c=>`<div><code>${esc(c.chunk_id)}</code> ${esc(c.text)}</div>`).join("")}
+      ${o.violation_reasons.length?`<h3>Why it needs an engineer</h3>${o.violation_reasons.map(r=>`<div class="warn">${esc(r)}</div>`).join("")}`:""}</div>`;});
+  return h;
+}
+function trace(p){
+  let h=`<div class="card"><h2>Stage table</h2><table><tr><th>Contract</th><th>Stage</th><th>Status</th><th>Tier</th><th>Detail</th></tr>${p.stages.map(s=>`<tr><td>${esc(s.contract)}</td><td>${esc(s.name)}</td><td class="${s.status==="ok"?"ok":"bad"}">${esc(s.status)}</td><td>${esc(s.tier)}</td><td>${esc(s.detail)}</td></tr>`).join("")}</table>
+  <div class="note">Tier "deterministic" means no LLM was called. This snapshot ran in Offline mode.</div></div>`;
+  p.outcomes.forEach(o=>{h+=`<div class="card"><h2>FailureFacts (I3, frozen) · ${esc(o.facts.test_id)}</h2><pre>${esc(JSON.stringify(o.facts,null,2))}</pre>
+    <h3>Verifier audit trail</h3><table><tr><th>Check</th><th>Passed</th><th>Detail</th></tr>${o.audit.map(a=>`<tr><td>${esc(a.check)}</td><td class="${a.passed?"ok":"bad"}">${a.passed?"yes":"no"}</td><td>${esc(a.detail)}</td></tr>`).join("")}</table></div>`;});
+  return h;
+}
+function suite(p){
+  if(!p.plan)return `<div class="card">No plan.</div>`;
+  const q=p.plan;
+  return `<div class="card"><h2>Top ${q.top.length} tests by risk score</h2><div class="note">R = 0.45·D + 0.25·H + 0.15·E + 0.15·C. Critical ≥ 0.65, Medium ≥ 0.35, otherwise Low. Changed symbols: <code>${esc(q.changed_symbols.join(", ")||"none")}</code></div>
+  <table><tr><th>Test</th><th>R</th><th>Tier</th><th>Selected</th><th>Why</th></tr>${q.top.map(t=>`<tr><td><code>${esc(t.test_id)}</code></td><td>${t.risk.toFixed(2)}</td><td>${esc(t.tier)}</td><td>${t.selected?"yes":"no"}</td><td>${esc(t.why)}</td></tr>`).join("")}</table></div>`;
+}
+function jira(p){
+  if(!p.outcomes.length)return `<div class="card">No failures, so no ticket.</div>`;
+  return p.outcomes.map((o,i)=>{const d=o.draft;if(!d)return"";const ok=o.gate_status==="READY_FOR_FILING";
+    return `<div class="card"><h2>${esc(d.summary)}</h2>
+    <div><span class="pill ${gateCls(o.gate_status)}">${esc(o.gate_status)}</span> ${esc(d.priority)} · ${esc(d.severity)} · ${esc(d.component)} ${d.linked_issue_id?`· links to <b>${esc(d.linked_issue_id)}</b>`:""}</div>
+    ${ok?"":`<div class="warn">${o.violation_reasons.map(esc).join("<br>")||"Needs an engineer's review."}</div>`}
+    <h3>Repro steps</h3><ol>${d.repro_steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+    <h3>Evidence</h3><pre>${esc(d.evidence_block)}</pre>
+    <button class="primary" ${ok?"":"disabled"} onclick="fileIt(${i},this)">File to Jira (mock)</button> <span id="f${i}" class="note">${ok?"Demo only: this static site files nothing. The Streamlit app can file to a real Jira Cloud site.":"Disabled: the verifier did not approve this draft."}</span></div>`;}).join("");
+}
+function fileIt(i,btn){btn.disabled=true;$("#f"+i).textContent=`Mock outbox: ticket for ${pr} recorded in this browser only (nothing was sent).`;}
+function kpi(){
+  return `<div class="card"><h2>${D.total_cases} labelled cases, 5 gates (Offline mode)</h2><table><tr><th>Dimension</th><th>Cases</th><th>Target gate</th><th>Result</th><th>Status</th></tr>${D.gates.map(g=>`<tr><td>${esc(g.name)}</td><td>${g.cases}</td><td>${esc(g.target)}</td><td>${esc(g.value)}</td><td class="${g.passed?"ok":"bad"}">${g.passed?"PASS":"FAIL"}</td></tr>`).join("")}</table></div>
+  ${D.gates.filter(g=>g.misses.length).map(g=>`<div class="card"><h3>${esc(g.name)}: cases that missed (kept on purpose)</h3>${g.misses.map(m=>`<div>${esc(m)}</div>`).join("")}</div>`).join("")}`;
+}
+function render(){
+  const p=D.prs[pr];$("#prTitle").textContent=p.title;
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.textContent===tab));
+  $("#view").innerHTML=({"Home":home,"Agent Trace":trace,"Suite Diff":suite,"Jira Review":jira,"KPI Scorecard":kpi})[tab](p);
+}
+fetch("data.json").then(r=>r.json()).then(d=>{
+  D=d;pr=d.default_pr;
+  $("#pr").innerHTML=Object.keys(d.prs).map(k=>`<option ${k===pr?"selected":""}>${k}</option>`).join("");
+  $("#pr").onchange=e=>{pr=e.target.value;render();};
+  $("#tabs").innerHTML=TABS.map(t=>`<button>${t}</button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab=b.textContent;render();});
+  render();
+}).catch(e=>{$("#view").textContent="Could not load data.json: "+e;});
+</script>
+</body>
+</html>

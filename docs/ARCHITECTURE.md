@@ -157,3 +157,13 @@ flowchart LR
 ```
 
 The five gates: selection recall (19 of 20 or better), median box time saved (75% to 90%), fact extraction (15 of 15), duplicate triage (17 of 20 or better, no DUPLICATE labelled NEW), citation grounding (5 of 5 fabrications caught, no ungrounded claim in a READY draft).
+
+## 7. Two ways to run the dashboard
+
+```mermaid
+flowchart LR
+    PIPE["Offline pipeline<br/>(PipelineOrchestrator)"] --> ST["Streamlit app (app/)<br/>run locally or on a Python host<br/>live LLM + real Jira filing"]
+    PIPE -->|"make web<br/>scripts/build_static.py"| JSON["web/data.json<br/>snapshot of all 20 PRs"]
+    JSON --> STATIC["web/index.html<br/>static dashboard, mock Jira button"]
+    STATIC --> VERCEL["Vercel project<br/>Root Directory = web"]
+```

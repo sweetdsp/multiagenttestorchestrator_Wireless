@@ -212,9 +212,9 @@ CHUNKS = [
                     'standard.'},
     {'chunk_id': 'core_v2_partB_4.4',
       'spec': 'Bluetooth Core Specification',
-      'section': 'Vol 2, Part B, 6.5.2 and 6.5.3',
-      'title': 'SCO and eSCO retransmission',
-      'text': 'The HV packets do not include a MIC or CRC and shall not be retransmitted. The eSCO packets include a CRC '
+      'section': 'Vol 2, Part B, 6.5.3',
+      'title': 'eSCO retransmission',
+      'text': 'The eSCO packets include a CRC '
               'and retransmission may be applied if no acknowledgment of proper reception is received within the '
               'retransmission window.',
       'keywords': 'SCO eSCO retransmission window interference throughput retransmission spike',
