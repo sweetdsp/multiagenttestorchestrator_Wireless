@@ -33,7 +33,7 @@ lint:
 demo:
 	$(PY) -m streamlit run app/Home.py
 
-ci: lint test eval
+ci: lint test data-check eval
 
 clean-runs:
 	rm -rf runs
