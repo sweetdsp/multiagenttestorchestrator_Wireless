@@ -27,7 +27,11 @@ def test_kb_chunks_have_ids_and_text():
     chunks = load_kb_chunks()
     assert len(chunks) >= 20
     assert any(c["chunk_id"] == "core_v4_partE_7.8.12" for c in chunks)
-    assert all(c["text"] and c["section"] and c["verified"] is False for c in chunks)
+    assert all(c["text"] and c["section"] and "verified" in c for c in chunks)
+    # unchecked chunks must say so: verified chunks name their source, unverified ones explain why
+    assert all(c["verified_against"] for c in chunks if c["verified"])
+    assert all(c["provenance"] for c in chunks if not c["verified"])
+    assert {c["chunk_id"] for c in chunks if not c["verified"]} == {"core_v6_partA_rf", "coex_pta_overview", "a2dp_v1.3_sbc_streaming"}
 
 
 def test_jira_history_has_anchor_tickets():

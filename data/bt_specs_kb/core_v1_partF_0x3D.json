@@ -1,10 +1,12 @@
 {
  "chunk_id": "core_v1_partF_0x3D",
+ "fidelity": "verbatim",
  "keywords": "0x3D MIC failure encryption nonce packet counter terminated",
- "provenance": "paraphrase; verify against the public spec before demo",
- "section": "Vol 1, Part F, 2",
+ "provenance": "",
+ "section": "Vol 1, Part F, 2.58",
  "spec": "Bluetooth Core Specification",
- "text": "Error code 0x3D, Connection Terminated due to MIC Failure: the Link Layer received an encrypted packet whose message integrity check failed, and terminated the connection.",
+ "text": "Connection Terminated due to MIC Failure (0x3D): The Connection Terminated Due to MIC Failure error code indicates that either the connection or the synchronization was terminated because the Message Integrity Check (MIC) failed on a received packet.",
  "title": "Error code 0x3D Connection Terminated due to MIC Failure",
- "verified": false
+ "verified": true,
+ "verified_against": "Core 5.4 HTML (bluetooth.com)"
 }

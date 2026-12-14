@@ -1,10 +1,12 @@
 {
  "chunk_id": "core_v4_partE_4.1",
+ "fidelity": "verbatim",
  "keywords": "ACL data flow control credits buffers number of completed packets host controller",
- "provenance": "paraphrase; verify against the public spec before demo",
- "section": "Vol 4, Part E, 4.1",
+ "provenance": "",
+ "section": "Vol 4, Part E, 4.1 and 7.7.19",
  "spec": "Bluetooth Core Specification",
- "text": "HCI ACL data flow control uses buffer credits: the host may send only as many ACL packets as the controller has advertised buffers for, and the controller returns credits with Number Of Completed Packets events.",
- "title": "ACL data flow control",
- "verified": false
+ "text": "Two methods of data flow control are defined: 'packet-based' flow control and 'data-block-based' flow control, known as buffer management. The Number Of Completed Packets event is used by the Controller to indicate to the Host how many HCI Data packets have been completed for each Connection_Handle since the previous time this event was sent.",
+ "title": "Host to Controller data flow control",
+ "verified": true,
+ "verified_against": "Core 6.2 HTML (bluetooth.com)"
 }

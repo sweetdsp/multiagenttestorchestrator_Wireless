@@ -20,7 +20,7 @@
     "spec_citations": [
      {
       "chunk_id": "core_v4_partE_7.8.12",
-      "text": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+      "text": "The Supervision_Timeout in milliseconds shall be larger than (1 + Max_Latency) \u00d7 Connection_Interval_Max \u00d7 2, where Connection_Interval_Max is given in milliseconds."
      }
     ]
    },
@@ -48,7 +48,7 @@
       "chunk_id": "core_v4_partE_7.8.12",
       "kind": "spec_quote",
       "text": "spec",
-      "value": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+      "value": "The Supervision_Timeout in milliseconds shall be larger than (1 + Max_Latency) \u00d7 Connection_Interval_Max \u00d7 2, where Connection_Interval_Max is given in milliseconds."
      }
     ],
     "component": "FW-BLE-Controller",
@@ -101,7 +101,7 @@
     "spec_citations": [
      {
       "chunk_id": "core_v4_partE_7.8.12",
-      "text": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+      "text": "The Supervision_Timeout in milliseconds shall be larger than (1 + Max_Latency) \u00d7 Connection_Interval_Max \u00d7 2, where Connection_Interval_Max is given in milliseconds."
      }
     ]
    },
@@ -129,7 +129,7 @@
       "chunk_id": "core_v4_partE_7.8.12",
       "kind": "spec_quote",
       "text": "spec",
-      "value": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+      "value": "The Supervision_Timeout in milliseconds shall be larger than (1 + Max_Latency) \u00d7 Connection_Interval_Max \u00d7 2, where Connection_Interval_Max is given in milliseconds."
      }
     ],
     "component": "FW-BLE-Controller",
@@ -182,7 +182,7 @@
     "spec_citations": [
      {
       "chunk_id": "core_v4_partE_7.8.12",
-      "text": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+      "text": "The Supervision_Timeout in milliseconds shall be larger than (1 + Max_Latency) \u00d7 Connection_Interval_Max \u00d7 2, where Connection_Interval_Max is given in milliseconds."
      }
     ]
    },
@@ -210,7 +210,7 @@
       "chunk_id": "core_v4_partE_7.8.12",
       "kind": "spec_quote",
       "text": "spec",
-      "value": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 64 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+      "value": "The Supervision_Timeout in milliseconds shall be smaller than (1 + Max_Latency) \u00d7 Connection_Interval_Max \u00d7 2, where Connection_Interval_Max is given in milliseconds."
      }
     ],
     "component": "FW-BLE-Controller",
@@ -241,7 +241,7 @@
     "supervision_timeout_ms": 100.0,
     "test_id": "TC_BLE_CONN_0412"
    },
-   "plant": "spec quote altered (32 s -> 64 s)"
+   "plant": "spec quote altered (larger -> smaller)"
   },
   {
    "assessment": {
@@ -263,7 +263,7 @@
     "spec_citations": [
      {
       "chunk_id": "core_v4_partE_7.8.12",
-      "text": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+      "text": "The Supervision_Timeout in milliseconds shall be larger than (1 + Max_Latency) \u00d7 Connection_Interval_Max \u00d7 2, where Connection_Interval_Max is given in milliseconds."
      }
     ]
    },
@@ -291,7 +291,7 @@
       "chunk_id": "core_v4_partE_9.9.9",
       "kind": "spec_quote",
       "text": "spec",
-      "value": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+      "value": "The Supervision_Timeout in milliseconds shall be larger than (1 + Max_Latency) \u00d7 Connection_Interval_Max \u00d7 2, where Connection_Interval_Max is given in milliseconds."
      }
     ],
     "component": "FW-BLE-Controller",
@@ -344,7 +344,7 @@
     "spec_citations": [
      {
       "chunk_id": "core_v4_partE_7.8.12",
-      "text": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+      "text": "The Supervision_Timeout in milliseconds shall be larger than (1 + Max_Latency) \u00d7 Connection_Interval_Max \u00d7 2, where Connection_Interval_Max is given in milliseconds."
      }
     ]
    },
@@ -372,7 +372,7 @@
       "chunk_id": "core_v4_partE_7.8.12",
       "kind": "spec_quote",
       "text": "spec",
-      "value": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+      "value": "The Supervision_Timeout in milliseconds shall be larger than (1 + Max_Latency) \u00d7 Connection_Interval_Max \u00d7 2, where Connection_Interval_Max is given in milliseconds."
      },
      {
       "kind": "duplicate_ref",
@@ -431,7 +431,7 @@
    "spec_citations": [
     {
      "chunk_id": "core_v4_partE_7.8.12",
-     "text": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+     "text": "The Supervision_Timeout in milliseconds shall be larger than (1 + Max_Latency) \u00d7 Connection_Interval_Max \u00d7 2, where Connection_Interval_Max is given in milliseconds."
     }
    ]
   },
@@ -458,7 +458,7 @@
      "chunk_id": "core_v4_partE_7.8.12",
      "kind": "spec_quote",
      "text": "spec",
-     "value": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+     "value": "The Supervision_Timeout in milliseconds shall be larger than (1 + Max_Latency) \u00d7 Connection_Interval_Max \u00d7 2, where Connection_Interval_Max is given in milliseconds."
     }
    ],
    "component": "FW-BLE-Controller",
