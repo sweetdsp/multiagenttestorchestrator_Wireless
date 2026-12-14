@@ -489,6 +489,448 @@
    "test_id": "TC_BLE_CONN_0412"
   }
  },
+ "duplicate_triage": [
+  {
+   "archetype": "pta_a2dp",
+   "case_id": "TRI-DUP-1",
+   "facts": {
+    "assert_location": null,
+    "conn_interval_ms": null,
+    "hci_status_code": null,
+    "hci_status_name": null,
+    "log_line_refs": [],
+    "peripheral_latency": null,
+    "pta_denials_per_s": 20,
+    "raw_log_path": "data/golden_logs/none_01.log",
+    "retransmissions": 60,
+    "rssi_dbm": null,
+    "subsystem": "COEX_PTA",
+    "supervision_timeout_ms": null,
+    "symptom": "a2dp_glitch,high_retx,throughput_drop",
+    "test_id": "TC_EVAL_01",
+    "throughput_kbps": 372
+   },
+   "label": "DUPLICATE"
+  },
+  {
+   "archetype": "smp_mic",
+   "case_id": "TRI-DUP-2",
+   "facts": {
+    "assert_location": null,
+    "conn_interval_ms": null,
+    "hci_status_code": "0x3D",
+    "hci_status_name": "Connection Terminated due to MIC Failure",
+    "log_line_refs": [],
+    "peripheral_latency": null,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_02.log",
+    "retransmissions": null,
+    "rssi_dbm": -60,
+    "subsystem": "BLE_SMP",
+    "supervision_timeout_ms": null,
+    "symptom": "mic_failure",
+    "test_id": "TC_EVAL_02",
+    "throughput_kbps": null
+   },
+   "label": "DUPLICATE"
+  },
+  {
+   "archetype": "ble_conn_fail",
+   "case_id": "TRI-DUP-3",
+   "facts": {
+    "assert_location": null,
+    "conn_interval_ms": 7.5,
+    "hci_status_code": "0x3E",
+    "hci_status_name": "Connection Failed to be Established",
+    "log_line_refs": [],
+    "peripheral_latency": 0,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_03.log",
+    "retransmissions": null,
+    "rssi_dbm": -72,
+    "subsystem": "BLE_ACL_LINK",
+    "supervision_timeout_ms": null,
+    "symptom": "conn_fail,min_interval",
+    "test_id": "TC_EVAL_03",
+    "throughput_kbps": null
+   },
+   "label": "DUPLICATE"
+  },
+  {
+   "archetype": "hci_uart",
+   "case_id": "TRI-DUP-4",
+   "facts": {
+    "assert_location": "hci_transport.c:142",
+    "conn_interval_ms": null,
+    "hci_status_code": null,
+    "hci_status_name": null,
+    "log_line_refs": [],
+    "peripheral_latency": null,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_04.log",
+    "retransmissions": null,
+    "rssi_dbm": null,
+    "subsystem": "HCI_TRANSPORT",
+    "supervision_timeout_ms": null,
+    "symptom": "crash,uart_overrun",
+    "test_id": "TC_EVAL_04",
+    "throughput_kbps": null
+   },
+   "label": "DUPLICATE"
+  },
+  {
+   "archetype": "rf_txpower",
+   "case_id": "TRI-DUP-5",
+   "facts": {
+    "assert_location": null,
+    "conn_interval_ms": 45.0,
+    "hci_status_code": "0x08",
+    "hci_status_name": "Connection Timeout",
+    "log_line_refs": [],
+    "peripheral_latency": 2,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_05.log",
+    "retransmissions": null,
+    "rssi_dbm": -87,
+    "subsystem": "RF_PHY",
+    "supervision_timeout_ms": 500,
+    "symptom": "low_rssi,tx_power_drop",
+    "test_id": "TC_EVAL_05",
+    "throughput_kbps": null
+   },
+   "label": "DUPLICATE"
+  },
+  {
+   "archetype": "pm_wake",
+   "case_id": "TRI-DUP-6",
+   "facts": {
+    "assert_location": "power_mgmt.c:88",
+    "conn_interval_ms": null,
+    "hci_status_code": null,
+    "hci_status_name": null,
+    "log_line_refs": [],
+    "peripheral_latency": null,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_06.log",
+    "retransmissions": null,
+    "rssi_dbm": null,
+    "subsystem": "POWER_MGMT",
+    "supervision_timeout_ms": null,
+    "symptom": "crash,wake_race",
+    "test_id": "TC_EVAL_06",
+    "throughput_kbps": null
+   },
+   "label": "DUPLICATE"
+  },
+  {
+   "archetype": "coex_retx",
+   "case_id": "TRI-DUP-7",
+   "facts": {
+    "assert_location": null,
+    "conn_interval_ms": null,
+    "hci_status_code": null,
+    "hci_status_name": null,
+    "log_line_refs": [],
+    "peripheral_latency": null,
+    "pta_denials_per_s": 13,
+    "raw_log_path": "data/golden_logs/none_07.log",
+    "retransmissions": 112,
+    "rssi_dbm": null,
+    "subsystem": "COEX_PTA",
+    "supervision_timeout_ms": null,
+    "symptom": "high_retx,throughput_drop,sco_retx",
+    "test_id": "TC_EVAL_07",
+    "throughput_kbps": 210
+   },
+   "label": "DUPLICATE"
+  },
+  {
+   "archetype": "a2dp_underrun",
+   "case_id": "TRI-DUP-8",
+   "facts": {
+    "assert_location": null,
+    "conn_interval_ms": null,
+    "hci_status_code": null,
+    "hci_status_name": null,
+    "log_line_refs": [],
+    "peripheral_latency": null,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_08.log",
+    "retransmissions": null,
+    "rssi_dbm": null,
+    "subsystem": "BT_A2DP",
+    "supervision_timeout_ms": null,
+    "symptom": "a2dp_glitch,underrun",
+    "test_id": "TC_EVAL_08",
+    "throughput_kbps": 290
+   },
+   "label": "DUPLICATE"
+  },
+  {
+   "archetype": null,
+   "case_id": "TRI-NEW-1",
+   "facts": {
+    "assert_location": null,
+    "conn_interval_ms": 50.0,
+    "hci_status_code": "0x22",
+    "hci_status_name": "LMP Response Timeout / LL Response Timeout",
+    "log_line_refs": [],
+    "peripheral_latency": 4,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_09.log",
+    "retransmissions": null,
+    "rssi_dbm": -55,
+    "subsystem": "BLE_ACL_LINK",
+    "supervision_timeout_ms": 2000,
+    "symptom": "ll_timeout",
+    "test_id": "TC_EVAL_09",
+    "throughput_kbps": null
+   },
+   "label": "NEW_DEFECT"
+  },
+  {
+   "archetype": null,
+   "case_id": "TRI-NEW-2",
+   "facts": {
+    "assert_location": null,
+    "conn_interval_ms": 4000.0,
+    "hci_status_code": "0x3B",
+    "hci_status_name": "Unacceptable Connection Parameters",
+    "log_line_refs": [],
+    "peripheral_latency": 499,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_10.log",
+    "retransmissions": null,
+    "rssi_dbm": -58,
+    "subsystem": "BLE_ACL_LINK",
+    "supervision_timeout_ms": 32000,
+    "symptom": "param_reject",
+    "test_id": "TC_EVAL_10",
+    "throughput_kbps": null
+   },
+   "label": "NEW_DEFECT"
+  },
+  {
+   "archetype": null,
+   "case_id": "TRI-NEW-3",
+   "facts": {
+    "assert_location": "pta_arbiter.c:210",
+    "conn_interval_ms": null,
+    "hci_status_code": null,
+    "hci_status_name": null,
+    "log_line_refs": [],
+    "peripheral_latency": null,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_11.log",
+    "retransmissions": null,
+    "rssi_dbm": null,
+    "subsystem": "COEX_PTA",
+    "supervision_timeout_ms": null,
+    "symptom": "crash,arbiter_deadlock",
+    "test_id": "TC_EVAL_11",
+    "throughput_kbps": null
+   },
+   "label": "NEW_DEFECT"
+  },
+  {
+   "archetype": null,
+   "case_id": "TRI-NEW-4",
+   "facts": {
+    "assert_location": "a2dp_source.c:77",
+    "conn_interval_ms": null,
+    "hci_status_code": null,
+    "hci_status_name": null,
+    "log_line_refs": [],
+    "peripheral_latency": null,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_12.log",
+    "retransmissions": null,
+    "rssi_dbm": null,
+    "subsystem": "BT_A2DP",
+    "supervision_timeout_ms": null,
+    "symptom": "crash,codec_reconfig",
+    "test_id": "TC_EVAL_12",
+    "throughput_kbps": null
+   },
+   "label": "NEW_DEFECT"
+  },
+  {
+   "archetype": null,
+   "case_id": "TRI-NEW-5",
+   "facts": {
+    "assert_location": "rf_phy.c:455",
+    "conn_interval_ms": null,
+    "hci_status_code": null,
+    "hci_status_name": null,
+    "log_line_refs": [],
+    "peripheral_latency": null,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_13.log",
+    "retransmissions": null,
+    "rssi_dbm": null,
+    "subsystem": "RF_PHY",
+    "supervision_timeout_ms": null,
+    "symptom": "crash,pll_unlock",
+    "test_id": "TC_EVAL_13",
+    "throughput_kbps": null
+   },
+   "label": "NEW_DEFECT"
+  },
+  {
+   "archetype": null,
+   "case_id": "TRI-NEW-6",
+   "facts": {
+    "assert_location": null,
+    "conn_interval_ms": null,
+    "hci_status_code": "0x1F",
+    "hci_status_name": "Unspecified Error",
+    "log_line_refs": [],
+    "peripheral_latency": null,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_14.log",
+    "retransmissions": null,
+    "rssi_dbm": null,
+    "subsystem": "HCI_TRANSPORT",
+    "supervision_timeout_ms": null,
+    "symptom": "flow_control_stall",
+    "test_id": "TC_EVAL_14",
+    "throughput_kbps": null
+   },
+   "label": "NEW_DEFECT"
+  },
+  {
+   "archetype": null,
+   "case_id": "TRI-NEW-7",
+   "facts": {
+    "assert_location": null,
+    "conn_interval_ms": 1000.0,
+    "hci_status_code": "0x08",
+    "hci_status_name": "Connection Timeout",
+    "log_line_refs": [],
+    "peripheral_latency": 30,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_15.log",
+    "retransmissions": null,
+    "rssi_dbm": -60,
+    "subsystem": "POWER_MGMT",
+    "supervision_timeout_ms": 6000,
+    "symptom": "sleep_clock_drift",
+    "test_id": "TC_EVAL_15",
+    "throughput_kbps": null
+   },
+   "label": "NEW_DEFECT"
+  },
+  {
+   "archetype": null,
+   "case_id": "TRI-NEW-8",
+   "facts": {
+    "assert_location": "ble_smp.c:640",
+    "conn_interval_ms": null,
+    "hci_status_code": null,
+    "hci_status_name": null,
+    "log_line_refs": [],
+    "peripheral_latency": null,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_16.log",
+    "retransmissions": null,
+    "rssi_dbm": null,
+    "subsystem": "BLE_SMP",
+    "supervision_timeout_ms": null,
+    "symptom": "crash,key_distribution",
+    "test_id": "TC_EVAL_16",
+    "throughput_kbps": null
+   },
+   "label": "NEW_DEFECT"
+  },
+  {
+   "archetype": "att_prepare",
+   "case_id": "TRI-AMB-1",
+   "facts": {
+    "assert_location": "ble_att.c:512",
+    "conn_interval_ms": null,
+    "hci_status_code": null,
+    "hci_status_name": null,
+    "log_line_refs": [],
+    "peripheral_latency": null,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_17.log",
+    "retransmissions": null,
+    "rssi_dbm": null,
+    "subsystem": "BLE_GATT",
+    "supervision_timeout_ms": null,
+    "symptom": "crash,prepare_write_overflow,null_deref",
+    "test_id": "TC_EVAL_17",
+    "throughput_kbps": null
+   },
+   "label": "AMBIGUOUS"
+  },
+  {
+   "archetype": "ble_instant",
+   "case_id": "TRI-AMB-2",
+   "facts": {
+    "assert_location": null,
+    "conn_interval_ms": 7.5,
+    "hci_status_code": "0x28",
+    "hci_status_name": "Instant Passed",
+    "log_line_refs": [],
+    "peripheral_latency": 0,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_18.log",
+    "retransmissions": null,
+    "rssi_dbm": -60,
+    "subsystem": "BLE_ACL_LINK",
+    "supervision_timeout_ms": null,
+    "symptom": "instant_passed",
+    "test_id": "TC_EVAL_18",
+    "throughput_kbps": null
+   },
+   "label": "AMBIGUOUS"
+  },
+  {
+   "archetype": "hci_uart",
+   "case_id": "TRI-AMB-3",
+   "facts": {
+    "assert_location": "hci_transport.c:142",
+    "conn_interval_ms": null,
+    "hci_status_code": null,
+    "hci_status_name": null,
+    "log_line_refs": [],
+    "peripheral_latency": null,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_19.log",
+    "retransmissions": null,
+    "rssi_dbm": null,
+    "subsystem": "HCI_TRANSPORT",
+    "supervision_timeout_ms": null,
+    "symptom": "crash,uart_overrun,null_deref",
+    "test_id": "TC_EVAL_19",
+    "throughput_kbps": null
+   },
+   "label": "AMBIGUOUS"
+  },
+  {
+   "archetype": "smp_mic",
+   "case_id": "TRI-AMB-4",
+   "facts": {
+    "assert_location": null,
+    "conn_interval_ms": null,
+    "hci_status_code": "0x3D",
+    "hci_status_name": "Connection Terminated due to MIC Failure",
+    "log_line_refs": [],
+    "peripheral_latency": null,
+    "pta_denials_per_s": null,
+    "raw_log_path": "data/golden_logs/none_20.log",
+    "retransmissions": null,
+    "rssi_dbm": -85,
+    "subsystem": "BLE_SMP",
+    "supervision_timeout_ms": null,
+    "symptom": "mic_failure",
+    "test_id": "TC_EVAL_20",
+    "throughput_kbps": null
+   },
+   "label": "AMBIGUOUS"
+  }
+ ],
  "fact_extraction": [
   {
    "case_id": "FX-HCI-1",
@@ -761,6 +1203,108 @@
    },
    "format": "crash",
    "log": "data/golden_logs/crash_05.log"
+  }
+ ],
+ "selection": [
+  {
+   "case_id": "SEL-PR-101",
+   "dir": "sample_prs/PR-101",
+   "pr_id": "PR-101"
+  },
+  {
+   "case_id": "SEL-PR-102",
+   "dir": "sample_prs/PR-102",
+   "pr_id": "PR-102"
+  },
+  {
+   "case_id": "SEL-PR-103",
+   "dir": "sample_prs/PR-103",
+   "pr_id": "PR-103"
+  },
+  {
+   "case_id": "SEL-PR-E01",
+   "dir": "data/eval_prs/PR-E01",
+   "pr_id": "PR-E01"
+  },
+  {
+   "case_id": "SEL-PR-E02",
+   "dir": "data/eval_prs/PR-E02",
+   "pr_id": "PR-E02"
+  },
+  {
+   "case_id": "SEL-PR-E03",
+   "dir": "data/eval_prs/PR-E03",
+   "pr_id": "PR-E03"
+  },
+  {
+   "case_id": "SEL-PR-E04",
+   "dir": "data/eval_prs/PR-E04",
+   "pr_id": "PR-E04"
+  },
+  {
+   "case_id": "SEL-PR-E05",
+   "dir": "data/eval_prs/PR-E05",
+   "pr_id": "PR-E05"
+  },
+  {
+   "case_id": "SEL-PR-E06",
+   "dir": "data/eval_prs/PR-E06",
+   "pr_id": "PR-E06"
+  },
+  {
+   "case_id": "SEL-PR-E07",
+   "dir": "data/eval_prs/PR-E07",
+   "pr_id": "PR-E07"
+  },
+  {
+   "case_id": "SEL-PR-E08",
+   "dir": "data/eval_prs/PR-E08",
+   "pr_id": "PR-E08"
+  },
+  {
+   "case_id": "SEL-PR-E09",
+   "dir": "data/eval_prs/PR-E09",
+   "pr_id": "PR-E09"
+  },
+  {
+   "case_id": "SEL-PR-E10",
+   "dir": "data/eval_prs/PR-E10",
+   "pr_id": "PR-E10"
+  },
+  {
+   "case_id": "SEL-PR-E11",
+   "dir": "data/eval_prs/PR-E11",
+   "pr_id": "PR-E11"
+  },
+  {
+   "case_id": "SEL-PR-E12",
+   "dir": "data/eval_prs/PR-E12",
+   "pr_id": "PR-E12"
+  },
+  {
+   "case_id": "SEL-PR-E13",
+   "dir": "data/eval_prs/PR-E13",
+   "pr_id": "PR-E13"
+  },
+  {
+   "case_id": "SEL-PR-E14",
+   "dir": "data/eval_prs/PR-E14",
+   "pr_id": "PR-E14"
+  },
+  {
+   "case_id": "SEL-PR-E15",
+   "dir": "data/eval_prs/PR-E15",
+   "pr_id": "PR-E15"
+  },
+  {
+   "case_id": "SEL-PR-E16",
+   "dir": "data/eval_prs/PR-E16",
+   "pr_id": "PR-E16"
+  },
+  {
+   "case_id": "SEL-PR-E17",
+   "dir": "data/eval_prs/PR-E17",
+   "pr_id": "PR-E17"
   }
  ]
 }

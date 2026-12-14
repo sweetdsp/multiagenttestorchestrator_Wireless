@@ -106,9 +106,51 @@ def adversarial_cases() -> list[dict]:
     ]
 
 
+# ---- duplicate triage: 8 DUPLICATE, 8 NEW_DEFECT, 4 AMBIGUOUS -------------------------------------------------------
+# DUPLICATE: the archetype of an existing ticket with small jitter that never crosses a signature threshold.
+# One case (a2dp_underrun) is a duplicate a human would call so but whose short ticket text scores 0.83: the system
+# routes it to an engineer (the safe direction); the eval records it honestly instead of tuning it away.
+_DUP = [("pta_a2dp", dict(pta_denials_per_s=20, retransmissions=60, throughput_kbps=372)),
+        ("smp_mic", dict(rssi_dbm=-60)), ("ble_conn_fail", dict(rssi_dbm=-72)), ("hci_uart", {}),
+        ("rf_txpower", dict(rssi_dbm=-87)), ("pm_wake", {}), ("coex_retx", dict(pta_denials_per_s=13, retransmissions=112)),
+        ("a2dp_underrun", dict(throughput_kbps=290))]
+_AMBIG = [("att_prepare", dict(symptom="crash,prepare_write_overflow,null_deref")),
+          ("ble_instant", dict(conn_interval_ms=7.5)),
+          ("hci_uart", dict(symptom="crash,uart_overrun,null_deref")),
+          ("smp_mic", dict(rssi_dbm=-85))]
+_NEW = ["n_ll_timeout", "n_param_reject", "n_coex_assert", "n_a2dp_assert", "n_phy_assert", "n_hci_unspec", "n_pm_timeout", "n_smp_assert"]
+
+
+def triage_cases() -> list[dict]:
+    from scripts.archetypes import BY_KEY
+
+    def facts(i, prof, over):
+        p = {**prof, **over}
+        return {**p, "test_id": f"TC_EVAL_{i:02d}", "raw_log_path": f"data/golden_logs/none_{i:02d}.log", "log_line_refs": []}
+
+    cases = []
+    for i, (k, over) in enumerate(_DUP, start=1):
+        cases.append(dict(case_id=f"TRI-DUP-{i}", label="DUPLICATE", archetype=k, facts=facts(i, BY_KEY[k]["profile"], over)))
+    for i, k in enumerate(_NEW, start=9):
+        cases.append(dict(case_id=f"TRI-NEW-{i - 8}", label="NEW_DEFECT", archetype=None, facts=facts(i, BY_KEY[k]["profile"], {})))
+    for i, (k, over) in enumerate(_AMBIG, start=17):
+        cases.append(dict(case_id=f"TRI-AMB-{i - 16}", label="AMBIGUOUS", archetype=k, facts=facts(i, BY_KEY[k]["profile"], over)))
+    return cases
+
+
+def selection_cases() -> list[dict]:
+    out = []
+    for pr in ("PR-101", "PR-102", "PR-103"):
+        out.append(dict(case_id=f"SEL-{pr}", pr_id=pr, dir=f"sample_prs/{pr}"))
+    for n in range(1, 18):
+        out.append(dict(case_id=f"SEL-PR-E{n:02d}", pr_id=f"PR-E{n:02d}", dir=f"data/eval_prs/PR-E{n:02d}"))
+    return out
+
+
 def build() -> dict[str, bytes]:
     fx_cases, files = fact_extraction_cases()
-    golden = {"fact_extraction": fx_cases, "citation_adversarial": adversarial_cases(),
+    golden = {"selection": selection_cases(), "fact_extraction": fx_cases, "duplicate_triage": triage_cases(),
+              "citation_adversarial": adversarial_cases(),
               "clean_reference": dict(facts=FACTS_101, assessment=ASSESS_101, draft=_draft(_clean_claims()))}
     files["data/golden_eval_set.json"] = (json.dumps(golden, indent=1, sort_keys=True) + "\n").encode()
     return files

@@ -4,7 +4,7 @@ Dec 14, 2026 · @SATHISH PANDIAN DHANASEKARA PANDIAN
 
 > **Living document.** v3 (as received) is preserved untouched in `docs/DESIGN_v3_original.md`. This file is updated in the same commit as the code it describes. Section 11 ("Implementation log") records every decision, deviation and measured number per build phase; sections 1–10 are corrected in place when the build proves them wrong.
 >
-> **Build status:** Phases 0–7 complete (everything except the 60-case eval harness, dashboard and live Jira adapter). See `PROGRESS.md` for the live checklist.
+> **Build status:** Phases 0–8 complete (everything except the dashboard and live Jira adapter). See `PROGRESS.md` for the live checklist.
 
 ## What changed from v3 (v3.1, implementation)
 
@@ -475,3 +475,20 @@ Decisions made while building:
 **Adversarial drafts.** 5 labelled drafts (invented HCI code, invented RSSI, misquoted clause, invented clause id, invented duplicate reference) live in `data/golden_eval_set.json` and each ends NEEDS_ENGINEER_TRIAGE with the matching reason.
 
 **Orchestrator.** `src/orchestrator.py` runs VALIDATE → DIFF_RISK → SIMULATE → PARSE → TRIAGE → DRAFT → VERIFY with a `StageRecord` (contract, status, ms, router tier, tokens, detail) per stage. An empty or unparsable diff halts at I1 with a validation message. A failing triage stage falls back to AMBIGUOUS / confidence 0. If the injected fault test was not selected, the run reports "fault not caught by the selected tests" instead of inventing a failure.
+
+### Phase 8: golden set and evaluation harness
+`data/golden_eval_set.json` holds the 60 labelled cases (20 selection pairs, 15 logs, 20 triage cases, 5 adversarial drafts); `src/evaluation.py` runs the five gates in Offline mode and `tests/eval/test_gates.py` asserts them, so `make eval` fails the build on any miss. Measured results (identical on every run):
+
+| Dimension | Cases | Target gate | Result |
+| --- | --- | --- | --- |
+| Test selection recall | 20 | ≥ 19 / 20 | **19 / 20** (the designed miss PR-E17: stale dependency map, fault test scores R = 0.34, Low tier) |
+| Cycle-time savings | same 20 | median 75–90% saved | **median 83.8%** (per-PR 79–96%) |
+| Fact extraction | 15 | 15 / 15 | **15 / 15** |
+| Duplicate triage | 20 (8 / 8 / 4) | ≥ 17 / 20 and no DUPLICATE labelled NEW | **19 / 20**, 0 DUPLICATE labelled NEW (TRI-DUP-8 scores 0.83 and is routed to an engineer as AMBIGUOUS, the safe direction) |
+| Citation grounding | 5 adversarial + every pipeline draft | 5 / 5 caught; 0 ungrounded in READY | **5 / 5**; 0 ungrounded claims across 15 READY_FOR_FILING of 19 pipeline drafts |
+
+Two misses are kept on purpose. A gate that cannot fail proves nothing, and each miss shows the system failing safe: a stale map loses a test the nightly full suite still runs, and a short ticket text sends a likely duplicate to a human instead of auto-linking it.
+
+How the cases are built: selection pairs replay each PR through DiffRiskAgent and check that the fault-catching test is in the selected set; triage cases derive their facts from the same defect archetypes as the Jira history (DUPLICATE = an existing archetype with small jitter, AMBIGUOUS = an archetype with one or two signature changes, NEW = archetypes with no ticket) and are labelled by construction, not by running the classifier; the "0 ungrounded claims" check re-traces every claim of every READY draft with code that does not share the verifier's path.
+
+`make eval-live` (`scripts/eval_live.py`) runs the three demo PRs in Live mode and prints the tier used per call. It is informational and never gates the build. **Open item O-2:** the sandbox's `OPENAI_API_KEY` returned 401 "key expired" from `scripts.list_models`, so no default model could be chosen. The router falls back with the reason "OPENAI_MODEL not set". Fix: create a new key, run `python -m scripts.list_models`, set `OPENAI_MODEL`.
