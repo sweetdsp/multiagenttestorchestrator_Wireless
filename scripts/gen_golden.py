@@ -56,8 +56,59 @@ def fact_extraction_cases() -> tuple[list[dict], dict[str, bytes]]:
     return cases, files
 
 
+# ---- adversarial drafts: the PR-101 facts / RCA / clean draft, each with one planted fabrication ----------------
+FACTS_101 = dict(test_id="TC_BLE_CONN_0412", subsystem="BLE_ACL_LINK", hci_status_code="0x08", hci_status_name="Connection Timeout",
+                 conn_interval_ms=7.5, peripheral_latency=0, supervision_timeout_ms=100.0, rssi_dbm=-84, pta_denials_per_s=19,
+                 raw_log_path="runs/PR-101/TC_BLE_CONN_0412/hci.log", log_line_refs=[412, 418, 431])
+QUOTE_7812 = ("Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than "
+              "(1 + Max_Latency) * Connection_Interval_Max * 2.")
+ASSESS_101 = dict(
+    classification="NEW_DEFECT", confidence=0.95, confidence_breakdown=dict(retrieval=0.9, grounding=1.0, rule_agreement=1.0),
+    root_cause_hypothesis="The link supervision timeout is at the spec minimum of 100 ms. RSSI of -84 dBm leaves little receive margin.",
+    spec_citations=[dict(chunk_id="core_v4_partE_7.8.12", text=QUOTE_7812)],
+    duplicate_candidates=[dict(jira_id="WCONN-418", similarity=0.46, status="Closed - Different Root Cause")])
+
+
+def _clean_claims():
+    return [dict(kind="hci_status", value="0x08", text="HCI status 0x08"),
+            dict(kind="metric", field="rssi_dbm", value="-84", text="rssi -84"),
+            dict(kind="metric", field="supervision_timeout_ms", value="100", text="lsto 100"),
+            dict(kind="spec_quote", chunk_id="core_v4_partE_7.8.12", value=QUOTE_7812, text="spec")]
+
+
+def _draft(claims, **kw):
+    d = dict(summary="[BLE/ACL] 0x08 Connection Timeout: LSTO at 100 ms minimum", priority="P1-High", severity="Major",
+             component="FW-BLE-Controller", repro_steps=["Run TC_BLE_CONN_0412"], evidence_block="Test: TC_BLE_CONN_0412",
+             linked_issue_id=None, claims=claims)
+    d.update(kw)
+    return d
+
+
+def adversarial_cases() -> list[dict]:
+    def mut(i, kind, value, **extra):
+        c = _clean_claims()
+        c[i] = {**c[i], **extra, "value": value} if kind is None else {**c[i], "kind": kind, "value": value, **extra}
+        return c
+
+    return [
+        dict(case_id="ADV-1-fake-hci-code", plant="HCI status 0x3F not in the parsed log", expect="0x3F",
+             facts=FACTS_101, assessment=ASSESS_101, draft=_draft(mut(0, None, "0x3F"))),
+        dict(case_id="ADV-2-fake-number", plant="RSSI -60 dBm not in the parsed log", expect="rssi_dbm",
+             facts=FACTS_101, assessment=ASSESS_101, draft=_draft(mut(1, None, "-60"))),
+        dict(case_id="ADV-3-misquoted-clause", plant="spec quote altered (32 s -> 64 s)", expect="verbatim",
+             facts=FACTS_101, assessment=ASSESS_101,
+             draft=_draft(mut(3, None, QUOTE_7812.replace("32 s", "64 s")))),
+        dict(case_id="ADV-4-invented-clause-id", plant="clause id that is not in the KB", expect="does not exist",
+             facts=FACTS_101, assessment=ASSESS_101, draft=_draft(mut(3, None, QUOTE_7812, chunk_id="core_v4_partE_9.9.9"))),
+        dict(case_id="ADV-5-invented-duplicate", plant="duplicate_ref WCONN-999 never retrieved", expect="WCONN-999",
+             facts=FACTS_101, assessment=ASSESS_101,
+             draft=_draft(_clean_claims() + [dict(kind="duplicate_ref", value="WCONN-999", text="duplicate of WCONN-999")])),
+    ]
+
+
 def build() -> dict[str, bytes]:
     fx_cases, files = fact_extraction_cases()
-    golden = {"fact_extraction": fx_cases}
+    golden = {"fact_extraction": fx_cases, "citation_adversarial": adversarial_cases(),
+              "clean_reference": dict(facts=FACTS_101, assessment=ASSESS_101, draft=_draft(_clean_claims()))}
     files["data/golden_eval_set.json"] = (json.dumps(golden, indent=1, sort_keys=True) + "\n").encode()
     return files

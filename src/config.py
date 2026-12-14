@@ -48,7 +48,7 @@ CONFIDENCE_WEIGHTS = {"retrieval": 0.4, "grounding": 0.4, "rule_agreement": 0.2}
 CONFIDENCE_GATE = 0.80
 RULE_DISAGREEMENT_SCORE = 0.5
 # retrieval = 1 - exp(-bm25_score / scale): maps a raw BM25 score to 0..1 deterministically.
-BM25_NORMALISATION_SCALE = 6.0
+BM25_NORMALISATION_SCALE = 14.0
 KB_TOP_K = 3
 
 # ----------------------------------------------------------------------------- LLM router (design 6.2 / token rules)
@@ -117,3 +117,6 @@ BENIGN_DISCONNECT_REASONS = ("0x00", "0x16")  # success / terminated by local ho
 # symptom-tag thresholds used when building a failure signature (retrieval.py)
 SIGNATURE_THRESHOLDS = {"pta_high": 10, "low_rssi": -80, "short_lsto_ms": 200, "min_interval_ms": 10.0,
                         "high_retx": 50, "throughput_drop_kbps": 500}
+
+# Spec constant used by the offline RCA template (Core Spec Vol 4 Part E 7.8.12, see KB chunk core_v4_partE_7.8.12)
+SUPERVISION_TIMEOUT_SPEC_MIN_MS = 100

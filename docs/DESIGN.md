@@ -448,7 +448,7 @@ Decisions made while building:
 
 (These replace the v3 target values 0.42 / 0.91 / 0.74, which were illustrative; the build tunes synthetic tickets so each demo lands in its intended band with margin.)
 
-**Retrieval confidence input.** BM25 scores are mapped to 0..1 by `1 - exp(-score / 6)` (`config.BM25_NORMALISATION_SCALE`). The mapping is monotonic and deterministic, so the `retrieval` term of the confidence formula is reproducible.
+**Retrieval confidence input.** BM25 scores are mapped to 0..1 by `1 - exp(-score / 14)` (`config.BM25_NORMALISATION_SCALE`). The mapping is monotonic and deterministic, so the `retrieval` term of the confidence formula is reproducible.
 
 **Router (`src/llm_router.py`).** `complete(task, prompt, schema, offline=fn)` returns a validated Pydantic object, the tier used and the fallback reason. Behaviour as built:
 - `LLM_MODE=offline` (the default, forced in tests) returns tier 3 immediately.

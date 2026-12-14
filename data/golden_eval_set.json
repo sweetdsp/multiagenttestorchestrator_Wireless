@@ -1,4 +1,494 @@
 {
+ "citation_adversarial": [
+  {
+   "assessment": {
+    "classification": "NEW_DEFECT",
+    "confidence": 0.95,
+    "confidence_breakdown": {
+     "grounding": 1.0,
+     "retrieval": 0.9,
+     "rule_agreement": 1.0
+    },
+    "duplicate_candidates": [
+     {
+      "jira_id": "WCONN-418",
+      "similarity": 0.46,
+      "status": "Closed - Different Root Cause"
+     }
+    ],
+    "root_cause_hypothesis": "The link supervision timeout is at the spec minimum of 100 ms. RSSI of -84 dBm leaves little receive margin.",
+    "spec_citations": [
+     {
+      "chunk_id": "core_v4_partE_7.8.12",
+      "text": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+     }
+    ]
+   },
+   "case_id": "ADV-1-fake-hci-code",
+   "draft": {
+    "claims": [
+     {
+      "kind": "hci_status",
+      "text": "HCI status 0x08",
+      "value": "0x3F"
+     },
+     {
+      "field": "rssi_dbm",
+      "kind": "metric",
+      "text": "rssi -84",
+      "value": "-84"
+     },
+     {
+      "field": "supervision_timeout_ms",
+      "kind": "metric",
+      "text": "lsto 100",
+      "value": "100"
+     },
+     {
+      "chunk_id": "core_v4_partE_7.8.12",
+      "kind": "spec_quote",
+      "text": "spec",
+      "value": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+     }
+    ],
+    "component": "FW-BLE-Controller",
+    "evidence_block": "Test: TC_BLE_CONN_0412",
+    "linked_issue_id": null,
+    "priority": "P1-High",
+    "repro_steps": [
+     "Run TC_BLE_CONN_0412"
+    ],
+    "severity": "Major",
+    "summary": "[BLE/ACL] 0x08 Connection Timeout: LSTO at 100 ms minimum"
+   },
+   "expect": "0x3F",
+   "facts": {
+    "conn_interval_ms": 7.5,
+    "hci_status_code": "0x08",
+    "hci_status_name": "Connection Timeout",
+    "log_line_refs": [
+     412,
+     418,
+     431
+    ],
+    "peripheral_latency": 0,
+    "pta_denials_per_s": 19,
+    "raw_log_path": "runs/PR-101/TC_BLE_CONN_0412/hci.log",
+    "rssi_dbm": -84,
+    "subsystem": "BLE_ACL_LINK",
+    "supervision_timeout_ms": 100.0,
+    "test_id": "TC_BLE_CONN_0412"
+   },
+   "plant": "HCI status 0x3F not in the parsed log"
+  },
+  {
+   "assessment": {
+    "classification": "NEW_DEFECT",
+    "confidence": 0.95,
+    "confidence_breakdown": {
+     "grounding": 1.0,
+     "retrieval": 0.9,
+     "rule_agreement": 1.0
+    },
+    "duplicate_candidates": [
+     {
+      "jira_id": "WCONN-418",
+      "similarity": 0.46,
+      "status": "Closed - Different Root Cause"
+     }
+    ],
+    "root_cause_hypothesis": "The link supervision timeout is at the spec minimum of 100 ms. RSSI of -84 dBm leaves little receive margin.",
+    "spec_citations": [
+     {
+      "chunk_id": "core_v4_partE_7.8.12",
+      "text": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+     }
+    ]
+   },
+   "case_id": "ADV-2-fake-number",
+   "draft": {
+    "claims": [
+     {
+      "kind": "hci_status",
+      "text": "HCI status 0x08",
+      "value": "0x08"
+     },
+     {
+      "field": "rssi_dbm",
+      "kind": "metric",
+      "text": "rssi -84",
+      "value": "-60"
+     },
+     {
+      "field": "supervision_timeout_ms",
+      "kind": "metric",
+      "text": "lsto 100",
+      "value": "100"
+     },
+     {
+      "chunk_id": "core_v4_partE_7.8.12",
+      "kind": "spec_quote",
+      "text": "spec",
+      "value": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+     }
+    ],
+    "component": "FW-BLE-Controller",
+    "evidence_block": "Test: TC_BLE_CONN_0412",
+    "linked_issue_id": null,
+    "priority": "P1-High",
+    "repro_steps": [
+     "Run TC_BLE_CONN_0412"
+    ],
+    "severity": "Major",
+    "summary": "[BLE/ACL] 0x08 Connection Timeout: LSTO at 100 ms minimum"
+   },
+   "expect": "rssi_dbm",
+   "facts": {
+    "conn_interval_ms": 7.5,
+    "hci_status_code": "0x08",
+    "hci_status_name": "Connection Timeout",
+    "log_line_refs": [
+     412,
+     418,
+     431
+    ],
+    "peripheral_latency": 0,
+    "pta_denials_per_s": 19,
+    "raw_log_path": "runs/PR-101/TC_BLE_CONN_0412/hci.log",
+    "rssi_dbm": -84,
+    "subsystem": "BLE_ACL_LINK",
+    "supervision_timeout_ms": 100.0,
+    "test_id": "TC_BLE_CONN_0412"
+   },
+   "plant": "RSSI -60 dBm not in the parsed log"
+  },
+  {
+   "assessment": {
+    "classification": "NEW_DEFECT",
+    "confidence": 0.95,
+    "confidence_breakdown": {
+     "grounding": 1.0,
+     "retrieval": 0.9,
+     "rule_agreement": 1.0
+    },
+    "duplicate_candidates": [
+     {
+      "jira_id": "WCONN-418",
+      "similarity": 0.46,
+      "status": "Closed - Different Root Cause"
+     }
+    ],
+    "root_cause_hypothesis": "The link supervision timeout is at the spec minimum of 100 ms. RSSI of -84 dBm leaves little receive margin.",
+    "spec_citations": [
+     {
+      "chunk_id": "core_v4_partE_7.8.12",
+      "text": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+     }
+    ]
+   },
+   "case_id": "ADV-3-misquoted-clause",
+   "draft": {
+    "claims": [
+     {
+      "kind": "hci_status",
+      "text": "HCI status 0x08",
+      "value": "0x08"
+     },
+     {
+      "field": "rssi_dbm",
+      "kind": "metric",
+      "text": "rssi -84",
+      "value": "-84"
+     },
+     {
+      "field": "supervision_timeout_ms",
+      "kind": "metric",
+      "text": "lsto 100",
+      "value": "100"
+     },
+     {
+      "chunk_id": "core_v4_partE_7.8.12",
+      "kind": "spec_quote",
+      "text": "spec",
+      "value": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 64 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+     }
+    ],
+    "component": "FW-BLE-Controller",
+    "evidence_block": "Test: TC_BLE_CONN_0412",
+    "linked_issue_id": null,
+    "priority": "P1-High",
+    "repro_steps": [
+     "Run TC_BLE_CONN_0412"
+    ],
+    "severity": "Major",
+    "summary": "[BLE/ACL] 0x08 Connection Timeout: LSTO at 100 ms minimum"
+   },
+   "expect": "verbatim",
+   "facts": {
+    "conn_interval_ms": 7.5,
+    "hci_status_code": "0x08",
+    "hci_status_name": "Connection Timeout",
+    "log_line_refs": [
+     412,
+     418,
+     431
+    ],
+    "peripheral_latency": 0,
+    "pta_denials_per_s": 19,
+    "raw_log_path": "runs/PR-101/TC_BLE_CONN_0412/hci.log",
+    "rssi_dbm": -84,
+    "subsystem": "BLE_ACL_LINK",
+    "supervision_timeout_ms": 100.0,
+    "test_id": "TC_BLE_CONN_0412"
+   },
+   "plant": "spec quote altered (32 s -> 64 s)"
+  },
+  {
+   "assessment": {
+    "classification": "NEW_DEFECT",
+    "confidence": 0.95,
+    "confidence_breakdown": {
+     "grounding": 1.0,
+     "retrieval": 0.9,
+     "rule_agreement": 1.0
+    },
+    "duplicate_candidates": [
+     {
+      "jira_id": "WCONN-418",
+      "similarity": 0.46,
+      "status": "Closed - Different Root Cause"
+     }
+    ],
+    "root_cause_hypothesis": "The link supervision timeout is at the spec minimum of 100 ms. RSSI of -84 dBm leaves little receive margin.",
+    "spec_citations": [
+     {
+      "chunk_id": "core_v4_partE_7.8.12",
+      "text": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+     }
+    ]
+   },
+   "case_id": "ADV-4-invented-clause-id",
+   "draft": {
+    "claims": [
+     {
+      "kind": "hci_status",
+      "text": "HCI status 0x08",
+      "value": "0x08"
+     },
+     {
+      "field": "rssi_dbm",
+      "kind": "metric",
+      "text": "rssi -84",
+      "value": "-84"
+     },
+     {
+      "field": "supervision_timeout_ms",
+      "kind": "metric",
+      "text": "lsto 100",
+      "value": "100"
+     },
+     {
+      "chunk_id": "core_v4_partE_9.9.9",
+      "kind": "spec_quote",
+      "text": "spec",
+      "value": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+     }
+    ],
+    "component": "FW-BLE-Controller",
+    "evidence_block": "Test: TC_BLE_CONN_0412",
+    "linked_issue_id": null,
+    "priority": "P1-High",
+    "repro_steps": [
+     "Run TC_BLE_CONN_0412"
+    ],
+    "severity": "Major",
+    "summary": "[BLE/ACL] 0x08 Connection Timeout: LSTO at 100 ms minimum"
+   },
+   "expect": "does not exist",
+   "facts": {
+    "conn_interval_ms": 7.5,
+    "hci_status_code": "0x08",
+    "hci_status_name": "Connection Timeout",
+    "log_line_refs": [
+     412,
+     418,
+     431
+    ],
+    "peripheral_latency": 0,
+    "pta_denials_per_s": 19,
+    "raw_log_path": "runs/PR-101/TC_BLE_CONN_0412/hci.log",
+    "rssi_dbm": -84,
+    "subsystem": "BLE_ACL_LINK",
+    "supervision_timeout_ms": 100.0,
+    "test_id": "TC_BLE_CONN_0412"
+   },
+   "plant": "clause id that is not in the KB"
+  },
+  {
+   "assessment": {
+    "classification": "NEW_DEFECT",
+    "confidence": 0.95,
+    "confidence_breakdown": {
+     "grounding": 1.0,
+     "retrieval": 0.9,
+     "rule_agreement": 1.0
+    },
+    "duplicate_candidates": [
+     {
+      "jira_id": "WCONN-418",
+      "similarity": 0.46,
+      "status": "Closed - Different Root Cause"
+     }
+    ],
+    "root_cause_hypothesis": "The link supervision timeout is at the spec minimum of 100 ms. RSSI of -84 dBm leaves little receive margin.",
+    "spec_citations": [
+     {
+      "chunk_id": "core_v4_partE_7.8.12",
+      "text": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+     }
+    ]
+   },
+   "case_id": "ADV-5-invented-duplicate",
+   "draft": {
+    "claims": [
+     {
+      "kind": "hci_status",
+      "text": "HCI status 0x08",
+      "value": "0x08"
+     },
+     {
+      "field": "rssi_dbm",
+      "kind": "metric",
+      "text": "rssi -84",
+      "value": "-84"
+     },
+     {
+      "field": "supervision_timeout_ms",
+      "kind": "metric",
+      "text": "lsto 100",
+      "value": "100"
+     },
+     {
+      "chunk_id": "core_v4_partE_7.8.12",
+      "kind": "spec_quote",
+      "text": "spec",
+      "value": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+     },
+     {
+      "kind": "duplicate_ref",
+      "text": "duplicate of WCONN-999",
+      "value": "WCONN-999"
+     }
+    ],
+    "component": "FW-BLE-Controller",
+    "evidence_block": "Test: TC_BLE_CONN_0412",
+    "linked_issue_id": null,
+    "priority": "P1-High",
+    "repro_steps": [
+     "Run TC_BLE_CONN_0412"
+    ],
+    "severity": "Major",
+    "summary": "[BLE/ACL] 0x08 Connection Timeout: LSTO at 100 ms minimum"
+   },
+   "expect": "WCONN-999",
+   "facts": {
+    "conn_interval_ms": 7.5,
+    "hci_status_code": "0x08",
+    "hci_status_name": "Connection Timeout",
+    "log_line_refs": [
+     412,
+     418,
+     431
+    ],
+    "peripheral_latency": 0,
+    "pta_denials_per_s": 19,
+    "raw_log_path": "runs/PR-101/TC_BLE_CONN_0412/hci.log",
+    "rssi_dbm": -84,
+    "subsystem": "BLE_ACL_LINK",
+    "supervision_timeout_ms": 100.0,
+    "test_id": "TC_BLE_CONN_0412"
+   },
+   "plant": "duplicate_ref WCONN-999 never retrieved"
+  }
+ ],
+ "clean_reference": {
+  "assessment": {
+   "classification": "NEW_DEFECT",
+   "confidence": 0.95,
+   "confidence_breakdown": {
+    "grounding": 1.0,
+    "retrieval": 0.9,
+    "rule_agreement": 1.0
+   },
+   "duplicate_candidates": [
+    {
+     "jira_id": "WCONN-418",
+     "similarity": 0.46,
+     "status": "Closed - Different Root Cause"
+    }
+   ],
+   "root_cause_hypothesis": "The link supervision timeout is at the spec minimum of 100 ms. RSSI of -84 dBm leaves little receive margin.",
+   "spec_citations": [
+    {
+     "chunk_id": "core_v4_partE_7.8.12",
+     "text": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+    }
+   ]
+  },
+  "draft": {
+   "claims": [
+    {
+     "kind": "hci_status",
+     "text": "HCI status 0x08",
+     "value": "0x08"
+    },
+    {
+     "field": "rssi_dbm",
+     "kind": "metric",
+     "text": "rssi -84",
+     "value": "-84"
+    },
+    {
+     "field": "supervision_timeout_ms",
+     "kind": "metric",
+     "text": "lsto 100",
+     "value": "100"
+    },
+    {
+     "chunk_id": "core_v4_partE_7.8.12",
+     "kind": "spec_quote",
+     "text": "spec",
+     "value": "Supervision_Timeout range 0x000A to 0x0C80 (100 ms to 32 s); shall be larger than (1 + Max_Latency) * Connection_Interval_Max * 2."
+    }
+   ],
+   "component": "FW-BLE-Controller",
+   "evidence_block": "Test: TC_BLE_CONN_0412",
+   "linked_issue_id": null,
+   "priority": "P1-High",
+   "repro_steps": [
+    "Run TC_BLE_CONN_0412"
+   ],
+   "severity": "Major",
+   "summary": "[BLE/ACL] 0x08 Connection Timeout: LSTO at 100 ms minimum"
+  },
+  "facts": {
+   "conn_interval_ms": 7.5,
+   "hci_status_code": "0x08",
+   "hci_status_name": "Connection Timeout",
+   "log_line_refs": [
+    412,
+    418,
+    431
+   ],
+   "peripheral_latency": 0,
+   "pta_denials_per_s": 19,
+   "raw_log_path": "runs/PR-101/TC_BLE_CONN_0412/hci.log",
+   "rssi_dbm": -84,
+   "subsystem": "BLE_ACL_LINK",
+   "supervision_timeout_ms": 100.0,
+   "test_id": "TC_BLE_CONN_0412"
+  }
+ },
  "fact_extraction": [
   {
    "case_id": "FX-HCI-1",

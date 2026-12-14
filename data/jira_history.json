@@ -267,25 +267,25 @@
   "archetype": "ble_lsto_lowrssi",
   "component": "FW-BLE-Controller",
   "created": "2026-08-22",
-  "description": "Link dropped with Connection Timeout when RSSI fell below -80 dBm. Supervision timeout configured short. Closed: the cause was peer sleep clock drift.",
+  "description": "Link dropped with Connection Timeout in a weak-signal lab setup. Closed: the peer sleep clock was drifting and its window widening was too small.",
   "jira_id": "WCONN-418",
   "profile": {
    "assert_location": null,
    "conn_interval_ms": 30.0,
    "hci_status_code": "0x08",
    "hci_status_name": "Connection Timeout",
-   "peripheral_latency": 0,
+   "peripheral_latency": 4,
    "pta_denials_per_s": null,
    "retransmissions": null,
    "rssi_dbm": -86,
    "subsystem": "BLE_ACL_LINK",
-   "supervision_timeout_ms": 150,
-   "symptom": "short_lsto,low_rssi",
+   "supervision_timeout_ms": 1000,
+   "symptom": "low_rssi",
    "throughput_kbps": null
   },
   "resolution": "Peer sleep-clock drift, not a link-layer defect",
   "status": "Closed - Different Root Cause",
-  "summary": "[BLE/ACL] 0x08 Connection Timeout at weak RSSI with short supervision timeout"
+  "summary": "[BLE/ACL] 0x08 Connection Timeout at weak RSSI with peripheral latency 4"
  },
  {
   "archetype": "smp_mic",
