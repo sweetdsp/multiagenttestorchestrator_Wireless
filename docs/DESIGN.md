@@ -472,7 +472,7 @@ Decisions made while building:
 ### Phase 7: GuardrailVerifierAgent and PipelineOrchestrator
 **Claim tracing.** Each claim kind has its own check: `hci_status` equals the I3 code; `metric` equals the named I3 field numerically; `assert_location` equals I3; `spec_quote` names an existing chunk and the quote is a verbatim substring (whitespace-normalised) of it; `duplicate_ref` was among the retrieved candidates. Beyond claims, the verifier scans the free text (summary, evidence, repro steps, hypothesis) for hex codes and `WCONN-n` ids and requires each to trace to I3, a cited clause or a retrieved candidate. Numbers in prose are not scanned (derived values such as "about 13 events" are legitimate); numbers matter in structured claims.
 
-**Gate.** The four Section 3 rules, each adding one plain-English line to `violation_reasons`; the audit trail records every check with pass/fail and detail. PR-101: confidence 0.95 (retrieval 0.89, grounding 1.0, rule agreement 1.0), READY_FOR_FILING. PR-102: DUPLICATE of WCONN-312, READY_FOR_FILING with the link. PR-103: top match WCONN-355 at 0.72 is AMBIGUOUS, so NEEDS_ENGINEER_TRIAGE with "Top duplicate WCONN-355 has similarity 0.72, inside the ambiguous band 0.65 to 0.85; an engineer must decide whether it is a duplicate."
+**Gate.** The four Section 3 rules, each adding one plain-English line to `violation_reasons`; the audit trail records every check with pass/fail and detail. PR-101: confidence 0.96 (retrieval 0.91, grounding 1.0, rule agreement 1.0), READY_FOR_FILING. PR-102: DUPLICATE of WCONN-312, READY_FOR_FILING with the link. PR-103: top match WCONN-355 at 0.72 is AMBIGUOUS, so NEEDS_ENGINEER_TRIAGE with "Top duplicate WCONN-355 has similarity 0.72, inside the ambiguous band 0.65 to 0.85; an engineer must decide whether it is a duplicate."
 
 **Adversarial drafts.** 5 labelled drafts (invented HCI code, invented RSSI, misquoted clause, invented clause id, invented duplicate reference) live in `data/golden_eval_set.json` and each ends NEEDS_ENGINEER_TRIAGE with the matching reason.
 
@@ -531,6 +531,8 @@ Each Core chunk was compared with the public Core Spec HTML on bluetooth.com (Vo
 
 ### Documentation added
 `docs/USER_GUIDE.md` (usage) and `docs/ARCHITECTURE.md` (Mermaid flow, component, sequence, triage-gate, router and build diagrams), linked from the README. No behaviour changed.
+
+`docs/DETAILED_DESIGN.md` adds a code-level design (contracts, orchestrator, every agent and tool, router, Jira adapters, worked examples with real snippets) and `docs/diagrams/system-architecture.{svg,png}` shows all agents, the orchestrator and the data flow in one image. The Phase 7 PR-101 confidence quoted above was corrected to the measured 0.96 (retrieval 0.91) after the KB verification changed the cited clause; no code changed.
 
 ### Static Vercel dashboard
 `scripts/build_static.py` runs every sample and evaluation PR through the offline pipeline and writes `web/data.json` (deterministic; temp paths are rewritten to `runs/`). `web/index.html` renders the same five pages from it, and `web/vercel.json` declares a static site. `make web-check` (in `make ci`) fails if the committed snapshot is stale. Streamlit stays the full app (live LLM, real Jira filing); the static site's Jira button is a mock. Deploy with Vercel Root Directory set to `web`; a root-level deploy fails because `pyproject.toml` triggers Python detection.
