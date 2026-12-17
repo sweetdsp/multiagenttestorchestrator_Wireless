@@ -23,6 +23,7 @@ All phases of design Section 8.3 are implemented. `make ci` (lint, unit tests, d
 
 - Static Vercel dashboard in `web/` (`make web`, `make web-check`); deploy with Root Directory `web`.
 - Architecture diagrams (Mermaid): `docs/ARCHITECTURE.md`.
+- Code-level design with snippets: `docs/DETAILED_DESIGN.md`; one-image diagram `docs/diagrams/system-architecture.{svg,png}`.
 - User guide: `docs/USER_GUIDE.md` (install, commands, dashboard, own PRs, live LLM and Jira).
 
 ## Open questions

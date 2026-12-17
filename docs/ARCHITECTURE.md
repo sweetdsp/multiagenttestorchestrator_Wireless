@@ -1,6 +1,6 @@
 # Architecture and flow diagrams
 
-The diagrams are [Mermaid](https://mermaid.js.org/), which GitHub renders in the browser. Names match the code in `src/`. For rationale see [DESIGN.md](DESIGN.md); for how to run it see [USER_GUIDE.md](USER_GUIDE.md).
+The diagrams are [Mermaid](https://mermaid.js.org/), which GitHub renders in the browser. Names match the code in `src/`. One-image view of every agent: [diagrams/system-architecture.png](diagrams/system-architecture.png); code-level walk-through: [DETAILED_DESIGN.md](DETAILED_DESIGN.md). For rationale see [DESIGN.md](DESIGN.md); for how to run it see [USER_GUIDE.md](USER_GUIDE.md).
 
 ## 1. End-to-end flow
 
